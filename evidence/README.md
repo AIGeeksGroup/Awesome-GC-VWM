@@ -59,9 +59,8 @@ For example, [Geometry Forcing, §4.3](https://arxiv.org/html/2507.07982v2#S4.SS
 | Why was a method assigned a code? | The rationale and linked sources give the basis for the current interpretation. | A final label does not show how individual assessors arrived at it. |
 | Which findings depend on a particular definition or example? | Run [check.py](check.py) on the five CSV files to reproduce the counts under the stated alternatives. | These calculations cannot identify missed studies or establish how reliably other readers would code the same papers. |
 
-**Correction.** The available files and repository history preserve the screening totals and the 46 final entries. We found no paired decisions before reconciliation, joint counts or disagreement log. We withdraw the earlier account of independent screening and coding by two authors and joint resolution of differences, along with both agreement estimates, five-axis label overlap and the count, examples and explanation of disagreements. We also correct the earlier statement that the original decision matrix, rationales, logs, scripts, versioned bibliography, overlap matrix and frozen snapshots were public. The current files document the retained entries. They cannot recover the original calculations or explain why those records are unavailable.
+**Correction.** The available files and repository history preserve the screening totals and the 46 final entries. We found no paired decisions before reconciliation, joint counts or disagreement log. We withdraw the earlier account of independent screening and coding by two authors and joint resolution of differences, along with both agreement estimates, five-axis label overlap and the count, examples and explanation of disagreements. We also correct the earlier statement that the original decision matrix, rationales, logs, scripts, versioned bibliography, overlap matrix and frozen snapshots were public. The current files document the retained entries. We cannot verify the 78 full-text exclusions individually or estimate human agreement. No new screening was conducted.
 
-**New check.** Two sessions of the same AI model read the source material for column C without seeing the matrix labels. Both marked 11 of 46 as Y. The design matrix includes two further iterative configurations whose selected tests do not establish a later read of the updated cloud. The same five return outcomes and one event outcome remain in all three Y sets. [Inspect the protocol and four differences](recoding.md). This comparison concerns one field in the retained inventory. It gives no estimate of human agreement.
 
 ## How to read the codes
 
@@ -72,9 +71,29 @@ A1 describes geometry, A2 the control input and granularity, A3 retention, A4 dy
 | Y | The specified design reads retained registered geometry or a spatial index across steps. A pose query returning registered depth qualifies. |
 | N | No such read in this configuration |
 | P | A proxy for a specific scene supplies a path or clip. That use does not require an ongoing map update. |
-| V | Progressive reuse is an option without a demonstrated iterative run in the chosen setting. |
+| V | Progressive reuse is an optional extension to the listed procedure. |
 
 For UCM (18), the [history loop](https://github.com/HumanAIGC/UCM/blob/8fb7a26905baccb608f5e2599c516d61adf9176f/ucm/pipeline.py#L583-L642) retains and retrieves depth and the [projection](https://github.com/HumanAIGC/UCM/blob/8fb7a26905baccb608f5e2599c516d61adf9176f/ucm/pipeline.py#L356-L367) uses the stored geometry. This qualifies even though camera overlap selects the frames.
+
+## Which designs count?
+
+Choose the procedure first. Trace what is stored and which later step reads it. The selected outcome (A5) may come from another mode of the same system. It does not determine the design label (C). **13 of 46 designs** have a retained 3D read in the configuration listed. This is a count of designs. We did not inspect execution traces for the 46 tests.
+
+- [ViewCrafter (26), §III-D](https://arxiv.org/html/2409.02048v1#S3.SS4) back-projects generated views and uses the enlarged cloud on the next camera move. [The hard-view result](https://arxiv.org/html/2409.02048v1#S3.T1) does not specify whether that later step ran.
+- [GEN3C (27), Appendix A.1](https://arxiv.org/html/2503.03751v1#A1.SS1) updates the cache with points from one chunk for use in the next. [The single-image result](https://arxiv.org/html/2503.03751v1#S5.T1) does not establish that generation crossed a chunk boundary.
+
+Both iterative modes require the later read. Both design codes therefore remain Y. The two [exploratory AI outputs](recoding.md) assigned V in these cases, citing the ambiguity in the selected tests. This motivated the following post hoc calculation. Keep the entire inventory, all tasks and the other 44 design decisions fixed.
+
+| Y assignments set aside | Entries | Designs counted in Y | View in Y | Return in Y | Event in Y |
+|---|---:|---:|---:|---:|---:|
+| None (Table 6) | 46 | 13 | 3 | 5 | 1 |
+| 26 | 46 | 12 | 2 | 5 | 1 |
+| 27 | 46 | 12 | 2 | 5 | 1 |
+| 26 and 27 | 46 | 11 | 1 | 5 | 1 |
+
+**11 is conditional.** It is the remainder when both assignments are withheld. It gives no count of verified executions. Both rows are View, so the Return IDs (18, 25, 28, 30 and 31) and Event ID (43) stay the same by construction. Their shares of Y change. Deleting the entries entirely would also change the denominator to 44.
+
+Run `python3 check.py --design-only` in this directory. This calculation needs only [records.csv](records.csv). The full command `python3 check.py` separately recounts the [saved AI outputs](recoding.csv). Neither command calls a model.
 
 ## What changes when we choose a different outcome?
 
@@ -90,7 +109,7 @@ The last row still describes the same literature. Changing the selected outcome 
 
 ## Which records change groups?
 
-The next comparison keeps the primary outcomes fixed. [WVD (33), §4.3](https://arxiv.org/html/2412.01821v1#S4.SS3) describes a growing point union. Its selected single-image test does not establish that a later step read this union. [NeoVerse (40), Fig. S2](https://arxiv.org/html/2601.00393v2#A8.F2) reconstructs an enlarged scene from generated video in an image-to-world example. The selected recapture configuration uses a fixed scene from source video.
+The next comparison keeps the primary outcomes fixed. [WVD (33), §4.3](https://arxiv.org/html/2412.01821v1#S4.SS3) describes a growing point union. Joint RGB and XYZ prediction can finish without the progressive extension, so the matrix marks it V. Specifying the extension would add one Y. [NeoVerse (40), Fig. S2](https://arxiv.org/html/2601.00393v2#A8.F2) reconstructs an enlarged scene from generated video in an image-to-world example. The selected recapture configuration uses a fixed scene from source video.
 
 | Definition | Count | Shared with the historical With group | Added | Removed | Selected return tests in this group |
 |---|---:|---:|---:|---:|---:|

@@ -120,6 +120,29 @@ def check_sources(rows):
                 sum(r["task"] == "Event" for r in y), sum(r["group"] == "Without" for r in y)), expected)
 
 
+def design_counts(rows):
+    """Keep all IDs and outcomes fixed. Vary only the two Y contributions."""
+    if [r["id"] for r in rows] != [f"{i:02d}" for i in range(1, 47)]:
+        raise ValueError("Expected the 46 ordered inventory IDs")
+    selected = {r["id"]: r["task"] for r in rows if r["C"] == "Y"}
+    verify("Designs in Y", sorted(selected), [
+        "11", "18", "25", "26", "27", "28", "30", "31", "37", "43", "44", "45", "46"])
+    verify("View IDs", sorted(i for i, task in selected.items() if task == "View"),
+           ["26", "27", "45"])
+    verify("Return IDs", sorted(i for i, task in selected.items() if task == "Return"),
+           ["18", "25", "28", "30", "31"])
+    verify("Event IDs", sorted(i for i, task in selected.items() if task == "Event"), ["43"])
+    print("Entries, designs counted in Y, View in Y, Return in Y, Event in Y")
+    for withheld, expected in [
+        ((), (46, 13, 3, 5, 1)), (("26",), (46, 12, 2, 5, 1)),
+        (("27",), (46, 12, 2, 5, 1)), (("26", "27"), (46, 11, 1, 5, 1)),
+    ]:
+        tasks = Counter(t for i, t in selected.items() if i not in withheld)
+        label = "Withhold Y at " + " and ".join(withheld) if withheld else "Table 6"
+        verify(label, (len(rows), sum(tasks.values()), tasks["View"], tasks["Return"],
+                       tasks["Event"]), expected)
+
+
 def recoding_check(rows):
     """Recount the saved machine readings. This does not generate new ratings."""
     check_rows = read("recoding.csv")
@@ -215,9 +238,11 @@ def check():
     test_choices(rows)
     check_versions(rows)
     check_sources(rows)
-    print("Sensitivity to the price of failed pose recovery")
+    design_counts(rows)
+    print("Exploratory AI outputs for column C only")
     recoding_check(rows)
     liveworld_contrast(rows)
+    print("Sensitivity to the price of failed pose recovery")
     penalty_sensitivity()
     print("Systems evidence")
     systems = read("systems.csv")
@@ -239,4 +264,11 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--design-only", action="store_true",
+                        help="Use only records.csv to reproduce the design count and two-case analysis.")
+    if parser.parse_args().design_only:
+        design_counts(read("records.csv"))
+    else:
+        check()

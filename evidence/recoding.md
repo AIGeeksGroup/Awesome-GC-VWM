@@ -1,6 +1,6 @@
-# Does the generator use stored 3D information?
+# Exploratory AI labels for column C
 
-This is a new, post hoc check of column C, made on 31 December 2026. It covers the 46 retained methods and components. We held the inventory, the chosen designs and the selected outcomes fixed. The two readings below are machine outputs. They cannot establish human agreement, recover screening decisions or test search coverage.
+On 31 December 2026 we compared two outputs from the same AI model with the existing design labels. The sessions classified one field of the 46 retained entries. They made no screening decisions and supplied no human ratings. The design labels were already fixed and remained unchanged. [The main analysis and its sensitivity to two choices](README.md#which-designs-count) can be reproduced from records.csv alone.
 
 ## Two readings of the same papers
 
@@ -25,7 +25,7 @@ Both sessions assigned Y to the same 11 entries. They differed from one another 
 | 27 · GEN3C | Y / V / V | The [long-video procedure](https://arxiv.org/html/2503.03751v1#A1.SS1) renders an enlarged cache for a later chunk. The [single-view experiment](https://arxiv.org/html/2503.03751v1#S5.SS2) does not establish that it crosses a chunk boundary. |
 | 33 · WVD | V / N / V | [Accumulating points](https://arxiv.org/html/2412.01821v1#S4.SS3) is described as an option. The [single-image evaluation](https://arxiv.org/html/2412.01821v1#S5.SS2) concerns jointly predicted RGB and XYZ. We do not infer that this score required a later read. |
 
-The design matrix counts a specified iterative procedure even if its selected test does not document that step. Withhold the two such Y assignments at 26 and 27 and keep **all 46 records**. This leaves 11 Y, with the same five return outcomes and one event outcome. Those two cases are unresolved for the selected tests, not negative evidence. This check differs from deleting 26 and 27, which changes the denominator to 44. Neither calculation certifies the exact runtime path of every reported test. No surveyed video model was rerun.
+The prompt explicitly requested the iterative configurations for 26 and 27. Both sessions nevertheless cited gaps in the test descriptions when assigning V. That reasoning mixes two questions. A view score can leave reuse uncertain even when the specified design requires it. The matrix keeps Y in both cases. The separate calculation sets aside their contributions to Y to show the effect of this ambiguity, without adopting either session’s labels. The resulting 11 entries have no special status as verified runs. The checks cannot recover human judgments or establish the reliability of screening or classification.
 
 ## Files and reproduction
 
