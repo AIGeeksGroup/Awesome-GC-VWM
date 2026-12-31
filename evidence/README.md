@@ -1,6 +1,6 @@
 # What does a return visit test?
 
-This snapshot separates the state a generator reads from the outcome that a study measures. Membership is fixed at April 2026. Paper versions and additional context were checked through 31 December 2026. Measurements come from published papers, preprints or author documentation. The sensitivity analyses below use those reported values and the coded records. No model was rerun.
+This snapshot separates the state a generator reads from the outcome that a study measures. Membership is fixed at April 2026. Paper versions and additional context were checked through 31 December 2026. Measurements come from published papers, preprints or author documentation. The sensitivity analyses below use those reported values and the coded records. We did not rerun any of the surveyed video models.
 
 ## Start with one example
 
@@ -45,7 +45,7 @@ Restricting the current coding to the 44 shared names leaves 13 retained 3D read
 
 ## How to check a decision
 
-The 46 entries and their historical categories come from the original survey. We used OpenAI Codex (GPT-6) to help extract evidence and draft the revised labels and reasons. After the matrix was fixed, two further runs of the same model on the same sources prompted a sensitivity analysis of entries 26 and 27. They supplied no independent validation and made no screening or matrix decisions. We preserve the [instructions and exploratory outputs](recoding.md) as a record of AI use. The counting script does not read those files.
+The 46 entries and their historical categories come from the original survey. We used OpenAI Codex (GPT-6) to help extract evidence and draft the revised labels and reasons. After the matrix was fixed, two further runs of the same model on the same sources prompted a post hoc sensitivity analysis of entries 26 and 27. Neither run changed the matrix or contributed to screening. The two runs provide no independent validation. We preserve the [instructions and exploratory outputs](recoding.md) as a record of AI use. The counting script does not read those files.
 
 Each row of [records.csv](records.csv) has two separate source links. Follow `design_source` to the mechanism, then check `rationale` against the code C. Follow `test_source` to the table for the selected A5 observation. Read the variant, protocol, metric, direction and value together. The two links use the same paper version. A test can cover only one part of a method. For UCM the implementation links below provide additional evidence of persistence.
 
@@ -59,7 +59,7 @@ For example, [Geometry Forcing, §4.3](https://arxiv.org/html/2507.07982v2#S4.SS
 | Why was a method assigned a code? | The rationale and linked sources give the basis for the current interpretation. | A final label does not show how individual assessors arrived at it. |
 | Which findings depend on a particular definition or example? | Run [check.py](check.py) on the four survey CSV files to reproduce the counts under the stated alternatives. | These calculations cannot identify missed studies or establish how reliably other readers would code the same papers. |
 
-**Correction.** The available files and repository history preserve the screening totals and the 46 final entries. We found no paired decisions before reconciliation, joint counts or disagreement log. We withdraw the earlier account of independent screening and coding by two authors and joint resolution of differences, along with both agreement estimates, five-axis label overlap and the count, examples and explanation of disagreements. We also correct the earlier statement that the original decision matrix, rationales, logs, scripts, versioned bibliography, overlap matrix and frozen snapshots were public. The current files document the retained entries. We cannot verify the 78 full-text exclusions individually or estimate human agreement. No new screening was conducted.
+**Correction.** The available files and repository history preserve the screening totals and the 46 final entries. We found no paired decisions before reconciliation, joint counts or disagreement log. We withdraw the earlier account of independent screening and coding by two authors and joint resolution of differences, along with both estimates of Cohen’s κ, the five-axis macro F1 and the count, examples and explanation of disagreements. We also correct the earlier statement that the original decision matrix, rationales, logs, scripts, versioned bibliography, overlap matrix and frozen snapshots were public. The current files document the retained entries. We cannot verify the 78 full-text exclusions individually or estimate human agreement. No new screening was conducted.
 
 
 ## How to read the codes
