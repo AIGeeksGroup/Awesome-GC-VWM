@@ -45,7 +45,7 @@ Restricting the current coding to the 44 shared names leaves 13 retained 3D read
 
 ## How to check a decision
 
-The 46 entries and their historical categories come from the original survey. We used OpenAI Codex (GPT-6) to help extract evidence and draft the revised labels and reasons. Two further runs of the same model explored column C after the matrix was fixed. They did not affect screening or the labels. The [record of AI use](recoding.md) preserves their instructions, outputs and the exploratory calculation they prompted. The design counts use the matrix alone.
+The original inventory fixes the 46 entries and their historical categories. OpenAI Codex (GPT-6) assisted with evidence extraction and drafting the revised design labels and reasons. After the matrix was fixed, two further readings by the same model explored alternative interpretations of column C. They did not change the labels, contribute to screening or provide independent validation. The [archived methods note](https://github.com/AIGeeksGroup/Awesome-GC-VWM/blob/89ee2d419411046d3ae13f7cd2ec4c7b1c76b1e2/evidence/recoding.md) records the inputs, outputs and a preliminary calculation excluded from the results. Only the four analysis tables listed above are needed for the full calculation.
 
 Each row of [records.csv](records.csv) has two separate source links. Follow `design_source` to the mechanism, then check `rationale` against the code C. Follow `test_source` to the table for the selected A5 observation. Read the variant, protocol, metric, direction and value together. The two links use the same paper version. A test can cover only one part of a method. For UCM the implementation links below provide additional evidence of persistence.
 
