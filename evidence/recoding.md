@@ -1,6 +1,6 @@
 # Exploratory AI labels for column C
 
-On 31 December 2026 we compared two outputs from the same AI model with the existing design labels. The sessions classified one field of the 46 retained entries. They made no screening decisions and supplied no human ratings. The design labels were already fixed and remained unchanged. [The main analysis and its sensitivity to two choices](README.md#which-designs-count) can be reproduced from records.csv alone.
+On 31 December 2026 we compared two outputs from the same AI model with the existing design labels. The sessions classified one field of the 46 retained entries. They made no screening decisions and supplied no human ratings. Codex had assisted with extracting evidence and drafting the revised matrix labels and rationales. Those labels were fixed before these additional sessions and remained unchanged. [The main analysis and its sensitivity to two choices](README.md#which-designs-count) can be reproduced from records.csv alone.
 
 ## Two readings of the same papers
 

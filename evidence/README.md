@@ -47,6 +47,8 @@ Restricting the current coding to the 44 shared names leaves 13 retained 3D read
 
 ## How to check a decision
 
+The survey carried forward the 46 entries and their historical categories. OpenAI Codex (GPT-6) assisted with extracting source evidence and drafting the revised design labels and their rationales. The two additional sessions described in [the protocol](recoding.md) took place after the matrix had been fixed. Neither session screened papers or determined the matrix labels. No new paired human assessment was collected.
+
 Each row of [records.csv](records.csv) has two separate source links. Follow `design_source` to the mechanism, then check `rationale` against the code C. Follow `test_source` to the table for the selected A5 observation. Read the variant, protocol, metric, direction and value together. The two links use the same paper version. A test can cover only one part of a method. For UCM the implementation links below provide additional evidence of persistence.
 
 For example, [Geometry Forcing, §4.3](https://arxiv.org/html/2507.07982v2#S4.SS3) predicts geometry but leaves reuse of that prediction as memory to future work. [Memory Forcing, §3.4](https://arxiv.org/html/2510.03198v1#S3.SS4) uses points to retrieve earlier observations. Both are listed under training. Only the second operation uses a retained 3D index.

@@ -30,7 +30,7 @@ When the camera returns, did the room stay the same? Did the event progress whil
 
 - The [design matrix](evidence/records.csv) covers 46 methods and components, with separate links to the mechanism and the selected result, the reason for the read code, and the reported metric and setting.
 - The [design count](evidence/README.md#which-designs-count) is 13 of 46. Reproduce it from the matrix alone with `python3 evidence/check.py --design-only`. The same command shows what changes if you set aside either or both of two iterative cases.
-- [Exploratory AI outputs](evidence/recoding.md) record how two sessions of the same model interpreted one design field. The [saved labels](evidence/recoding.csv) are separate from the design count.
+- Codex assisted with evidence extraction and drafting the revised design labels. [Exploratory AI outputs](evidence/recoding.md) record how two sessions of the same model interpreted one design field. The [saved labels](evidence/recoding.csv) are separate from the design count.
 - The [systems inventory](evidence/systems.csv) records a time or rate for 34 of 46 entries, identifies the operation timed and separates device recommendations from measured memory. Seven [external measurements](evidence/external_costs.csv) identify the reporting teams and test settings.
 - The [archived comparison table](https://github.com/AIGeeksGroup/Awesome-GC-VWM/blob/928260ca1045871b1538906d7d4acf6b4dd91077/README.md) contains 44 names. The survey inventory includes those 44 and two more, Causal Forcing and World-R1. Three group labels also differ. The [version comparison](evidence/README.md#which-list-is-being-counted) gives the row mapping and a calculation restricted to the shared names.
 
