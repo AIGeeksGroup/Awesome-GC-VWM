@@ -40,7 +40,15 @@ Each row of [records.csv](records.csv) has two separate source links. Follow `de
 
 For example, [Geometry Forcing, §4.3](https://arxiv.org/html/2507.07982v2#S4.SS3) predicts geometry but leaves reuse of that prediction as memory to future work. [Memory Forcing, §3.4](https://arxiv.org/html/2510.03198v1#S3.SS4) uses points to retrieve earlier observations. Both are listed under training. Only the second operation uses a retained 3D index.
 
-The historical search is documented in aggregate only. Exact search and screening logs, screening scripts, itemized exclusions, individual ratings before adjudication and records of disagreements are unavailable. Final labels do not give the joint counts needed to estimate agreement. No original disagreement count, disputed example or explanation can be substantiated here. The script checks final records, not how the search or coding was conducted.
+## What can be verified?
+
+| Question | Available evidence | Limit |
+|---|---|---|
+| Which records enter the comparison? | Each of the 46 records has a citation key and historical classification. The web columns identify entries from an earlier list. | The lists document membership. Neither contains the original search log, screening scripts or individual exclusions. |
+| Why was a method assigned a code? | The rationale and linked sources give the basis for the current interpretation. | The final labels do not preserve the two assessors’ decisions before adjudication or the joint counts needed to estimate agreement. |
+| Which findings depend on a particular definition or example? | Run [check.py](check.py) on the four CSV files to reproduce the counts under the stated alternatives. | These calculations cannot identify missed studies or establish how reliably other readers would code the same papers. |
+
+The available files and repository history do not support the earlier estimates of agreement, label overlap or the number and causes of disagreements. Those claims have been withdrawn. The revised coding is retrospective and has no independent agreement estimate.
 
 ## How to read the codes
 
@@ -77,7 +85,7 @@ The next comparison keeps the primary outcomes fixed. [WVD (33), §4.3](https://
 | Also count the progressive uses of 33 and 40 | 15 | 12 | 3 | 9 | 5 |
 | Count all Y, P and V | 21 | 15 | 6 | 6 | 5 |
 
-The broad definition and the historical assignment both count 21 records. Only 15 are shared. IDs 08, 09, 11, 12, 18 and 25 enter, while 29, 32, 34, 35, 38 and 42 leave. These are comparisons of final labels. Earlier screening decisions and independent coding votes cannot be reconstructed from these data.
+The broad definition and the historical assignment both count 21 records. Only 15 are shared. IDs 08, 09, 11, 12, 18 and 25 enter, while 29, 32, 34, 35, 38 and 42 leave. The difference reflects the two definitions of a cache.
 
 ## When does the price of a failed reconstruction change the decision?
 
@@ -92,9 +100,17 @@ At p = 2, CameraCtrl has the lower error by about 0.035. At p = 4.3, ViCoDR has 
 
 Keep every remaining code and test fixed. Removing ViewCrafter (26) and GEN3C (27) together leaves 11 retained reads among 44 entries. Their selected view scores do not isolate the incremental update. The five return-fidelity outcomes and the one event outcome in Y remain. Omitting only LiveWorld (43) leaves 12 retained reads among 45 entries and no selected event outcome. Excluding the original Tier 3 leaves six reads among 35 entries, all from the historical With group.
 
-A further check omits three hybrid designs together. UCM (18) combines camera overlap with retained depth, World-R1 (21) uses geometry during training and MosaicMem (46) combines spatial indexing with patch features. Omitting them leaves 11 retained reads in 43 records, two in the historical Without group. Among the 11, four selected outcomes measure return fidelity and one tests an event. The Train-Rew and Hyb. Patch rows lose their only primary examples. These designs were chosen for their mixed mechanisms. Their selection implies nothing about earlier coding decisions.
+A further check omits three hybrid designs together. Each combines geometry with another operation. The table separates what is used at inference from what the selected test measures.
 
-These post hoc calculations describe dependence on the selected entries. They do not measure inter-rater reliability. The script checks the links for consistent paper identifiers offline. Reading each source is still necessary to judge the interpretation.
+| ID | Method and design source | Why this read code? | Selected observation and source |
+|---|---|---|---|
+| 18 | [UCM](https://arxiv.org/html/2602.22960v2#S4.SS1) | Y. The pipeline selects past views and retrieves depth for position warping. | [Cycle LPIPS with 20 retrieved views](https://arxiv.org/html/2602.22960v2#S5.T2) · 0.09 |
+| 21 | [World-R1](https://arxiv.org/html/2604.24764v4#S4.SS3) | N. A fitted reconstruction supplies a training reward. The generator does not query it on return. | [PSNR against the fitted rendering (dB)](https://arxiv.org/html/2604.24764v4#A4.T6) · 26.32 |
+| 46 | [MosaicMem](https://arxiv.org/html/2603.17117v1#S2.SS2) | Y. A later viewpoint retrieves features from patches lifted into 3D. | [LPIPS on matching regions](https://arxiv.org/html/2603.17117v1#S4.T1) · 0.11 |
+
+Omitting all three leaves 11 retained reads in 43 records, two in the historical Without group. Among the 11, four selected outcomes measure return fidelity and one tests an event. The Train-Rew and Hyb. Patch rows lose their only primary examples.
+
+These checks hold all other codes and selected tests fixed. The script compares paper identifiers offline. Use the links to check whether each interpretation fits the configuration in the source.
 
 ## Costs and coverage
 
