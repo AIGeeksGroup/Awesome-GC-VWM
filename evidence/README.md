@@ -11,7 +11,7 @@ On the second return to the same camera pose, which version of LiveWorld does be
 | Accuracy on scripted event questions | 13.985% | 54.620% | +40.635 percentage points | Full model |
 | Background LPIPS (lower is better) | 0.315 | 0.330 | +0.015 | Event evolution off |
 
-The background comparison favors the version that answers fewer event questions correctly. Neither measure observes the trajectory while the object is hidden. The source gives different second-return background PSNR values in [Table 1](https://arxiv.org/html/2603.07145v2#S4.T1) and Table 3. This comparison uses only measures for which the two tables agree on the full model.
+A [vision-language model](https://arxiv.org/html/2603.07145v2#S4.SS1.SSSx2.Px2) checks whether each video follows the script. The background comparison favors the version with the lower event score. Neither measure observes the trajectory while the object is hidden. The source gives different second-return background PSNR values in [Table 1](https://arxiv.org/html/2603.07145v2#S4.T1) and Table 3. This comparison uses only measures for which the two tables agree on the full model.
 
 ID 43 in [records.csv](records.csv) uses the event score. The two measures above come from the same study and contribute one entry to the survey. The script checks the full-model score against the CSV and computes the two differences from the published values.
 
