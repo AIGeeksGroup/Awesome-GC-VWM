@@ -1,0 +1,73 @@
+# What does a return visit test?
+
+This snapshot separates the state a generator reads from the outcome that a study measures. Membership is fixed at April 2026. Paper versions and additional context were checked through 31 December 2026. Measurements come from published papers, preprints or author documentation. The sensitivity analyses below use those reported values and the coded records. No model was rerun.
+
+## Start with one example
+
+Find VMem (28) in [records.csv](records.csv). Column C asks whether the configuration reads a retained spatial state. A5 names one published test. A return-leg image comparison concerns visible content. It cannot by itself establish that an object moved correctly while hidden. Compare the event test for LiveWorld (43). The eight task categories describe selected observations. A method can support other tasks.
+
+| File | Unit | Use |
+|---|---|---|
+| [records.csv](records.csv) | One record per method or component | Filter group, historical tier, C and task. Follow the link to the version used for the observation. |
+| [systems.csv](systems.csv) | One record per ID | Read each timing with its operation, hardware, units and caveats. |
+| [external_costs.csv](external_costs.csv) | Seven external runs or adaptations | Check measurements from a different team. B denotes a baseline and R an adaptation or reimplementation. |
+| [context.csv](context.csv) | Seven further studies | The last column gives proposed tests. These examples are outside the fixed counts. |
+| [check.py](check.py) | Python 3.8 or later | Reproduce the counts, changes of outcome and failure-penalty calculation. No downloads or third-party packages are required. |
+
+```sh
+python3 check.py
+```
+
+## How to read the codes
+
+A1 describes geometry, A2 the control input and granularity, A3 retention, A4 dynamics and A5 one reported test. Group and tier reproduce historical assignments. Tier 1 recorded peer-reviewed work with supporting artifacts, Tier 2 accepted or reviewed work with incomplete artifacts and Tier 3 preprint or project-only records. Later publication news does not change this sensitivity analysis. The four Train- rows form one family. Each other primary diagnostic code defines a separate family. Each record counts once.
+
+| C | Read used by the specified configuration |
+|---|---|
+| Y | Reads retained registered geometry or a spatial index across steps. A pose query returning registered depth qualifies. |
+| N | No such read in this configuration |
+| P | A proxy for a specific scene supplies a path or clip. That use does not require an ongoing map update. |
+| V | The source describes progressive reuse as an option. The selected outcome does not establish its use. |
+
+For UCM (18), the [history loop](https://github.com/HumanAIGC/UCM/blob/8fb7a26905baccb608f5e2599c516d61adf9176f/ucm/pipeline.py#L583-L642) retains and retrieves depth and the [projection](https://github.com/HumanAIGC/UCM/blob/8fb7a26905baccb608f5e2599c516d61adf9176f/ucm/pipeline.py#L356-L367) uses the stored geometry. This qualifies even though camera overlap selects the frames.
+
+## What changes when we choose a different outcome?
+
+The primary coding assigns one outcome to each record. Eight experiments use a return path. [AnchorWeave (25), §4.1](https://arxiv.org/html/2602.14941v1#S4.SS1) calls its test a partial revisit. Of 70 sampled frames, 21 supply context and 49 are targets. It requires no closed path. For [LiveWorld (43), Table 1](https://arxiv.org/html/2603.07145v2#S4.T1), we select the second same-pose event score (54.620% VQA accuracy). The study also reports first-return background PSNR at the same pose (20.071 dB). Each alternative below changes only one choice.
+
+| Outcome rule | Return in Y | Return in N | All Return | All Event |
+|---|---:|---:|---:|---:|
+| Selected outcomes | 5 | 4 | 9 | 1 |
+| Require a return path and exclude 25 from Return | 4 | 4 | 8 | 1 |
+| Keep 25 and use background PSNR for 43 | 6 | 4 | 10 | 0 |
+
+The last row still describes the same literature. Changing the selected outcome removes the only Event entry from the tally even though the event experiment remains available.
+
+## Which records change groups?
+
+The next comparison keeps the primary outcomes fixed. [WVD (33), §4.3](https://arxiv.org/html/2412.01821v1#S4.SS3) describes a growing point union. Its selected single-image test does not establish that a later step read this union. [NeoVerse (40), Fig. S2](https://arxiv.org/html/2601.00393v2#A8.F2) reconstructs an enlarged scene from generated video in an image-to-world example. The selected recapture configuration uses a fixed scene from source video.
+
+| Definition | Count | Shared with the historical With group | Added | Removed | Selected return tests in this group |
+|---|---:|---:|---:|---:|---:|
+| Y only | 13 | 10 | 3 | 11 | 5 |
+| Also count the progressive uses of 33 and 40 | 15 | 12 | 3 | 9 | 5 |
+| Count all Y, P and V | 21 | 15 | 6 | 6 | 5 |
+
+The broad definition and the historical assignment both count 21 records. Only 15 are shared. IDs 08, 09, 11, 12, 18 and 25 enter, while 29, 32, 34, 35, 38 and 42 leave. These are comparisons of final labels. Earlier screening decisions and independent coding votes cannot be reconstructed from these data.
+
+## When does the price of a failed reconstruction change the decision?
+
+[ViCoDR, Table 4](https://arxiv.org/html/2511.18991v2#S5.T4) reports DL3DV rotation errors of 2.119 for CameraCtrl and 2.023 with ViCoDR, with recovery rates of 63.4% and 69.1%. [Appendix B.3](https://arxiv.org/html/2511.18991v2#A2.SS3) assigns a penalty of 4.3 for failure. Suppose each sequence has equal weight and the same reconstructions succeed as before. Replacing the cost per failure with p gives the following approximate difference in means.
+
+    ViCoDR minus CameraCtrl = (2.023 − 2.119) + [(1 − 0.691) − (1 − 0.634)] × (p − 4.3)
+                            = −0.096 − 0.057 × (p − 4.3)
+
+At p = 2, CameraCtrl has the lower error by about 0.035. At p = 4.3, ViCoDR has the lower error by 0.096. The scores cross near p = 2.6, subject to rounding of the source values. [Table A6](https://arxiv.org/html/2511.18991v2#A2.T6) restricts the sample to common successes, giving 0.725 and 0.773 respectively. Assigning zero cost to a failure would still keep all sequences in the denominator.
+
+## Costs and coverage
+
+Of 46 records, 34 have a time or rate for at least one operation. For RealCam-I2V (08), de Almeida et al. report 9.8 s for inference on KITTI in [Pixel-to-4D, Table 1](https://arxiv.org/html/2601.00678v1#S3.T1). The device, timed frame count and included stages are unspecified. The 16-pose example from the RealCam-I2V paper cannot be used to infer throughput from this timing.
+
+For [Context as Memory (13), Table 2](https://arxiv.org/html/2506.03141v2#S4.T2), “20 ctx” means 20 context frames, with throughput of 0.97 fps. At 30 frames, throughput drops to 0.79 fps. LPIPS falls from 0.3414 to 0.3319 against generated history but rises from 0.3003 to 0.3137 in the ground-truth protocol. The ground-truth protocol also uses rendered UE5 views as context. [UCM, Table 3](https://arxiv.org/html/2602.22960v2#S5.T3) reports 2.86 s/frame for its own adaptation of Context as Memory on 561-frame rollouts, a separate timing.
+
+NR means that no suitable value was located in the checked sources. N/A marks an inapplicable quantity. The span column includes settings, examples, view counts and evaluations. ID 15 gives a denoising time separately from a default output length. ID 33 shows six views. ID 38 pairs a reconstruction rate with a separate prediction default. None of these quantities establishes a common stability limit. A device count alone cannot establish a training cost. GPU capacity is distinct from measured use. For IDs 07, 28 and 36 the main time and memory entries come from different runs. Use the paired observations in external_costs.csv when discussing those runs. Even there, only 07 and 28 share the same reported protocol. For 27, 29 and 40 the sources also do not establish a matched time and memory pair. Reconstruction-only costs and memory preparation are labeled separately.

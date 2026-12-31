@@ -10,10 +10,10 @@ A curated and continuously updated list of papers, datasets, and benchmarks for 
 >
 > \*Equal contribution. <sup>†</sup>Project lead. <sup>‡</sup>Corresponding author.
 >
-> ### [Paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7420018)
+> ### [SSRN preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7420018)
 
 > [!NOTE]
-> This survey will be regularly updated here. If you find this useful, please consider giving us a ⭐!
+> Explore the [46-record evidence set](evidence/) and [reproduce its counts](evidence/check.py) with Python. The citation below refers to the public SSRN version.
 
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -21,6 +21,115 @@ A curated and continuously updated list of papers, datasets, and benchmarks for 
 
 
 ---
+
+## Explore the collection
+
+[Methods](#methods) · [Datasets](#datasets) · [Benchmarks](#benchmarks) · [Further reading](#further-reading) · [Citation](#citation)
+
+What happens when a camera turns away from a moving object and then comes back? An earlier image can be an excellent reference for the wall and a poor reference for the object. We separate the state a method reads from the evidence its evaluation provides.
+
+- The [design matrix](evidence/records.csv) covers 46 methods and components, with a version link and one selected test per entry.
+- The [systems inventory](evidence/systems.csv) records a time or rate for 34 of 46 entries, identifies the operation timed and separates device recommendations from measured memory. Seven [external measurements](evidence/external_costs.csv) identify the reporting teams and test settings.
+- The [April reading list](https://github.com/AIGeeksGroup/Awesome-GC-VWM/blob/928260ca1045871b1538906d7d4acf6b4dd91077/README.md) preserves the earlier taxonomy, illustrations and 44-entry comparison. Use the current tables for identifiers and links.
+
+## Methods
+
+Membership is fixed at April 2026. Links identify the technical versions used. C describes a retained spatial read (Y), no such read in the specified configuration (N), a setup or clip proxy (P) or optional reuse (V). [Coding notes](evidence/README.md) explain the distinction. The test is one observation selected for each method.
+
+| ID | Method | C | Test | What the source measures |
+|---|---|:---:|---|---|
+| 01 | [MotionCtrl](https://arxiv.org/abs/2312.03641v2) | N | Pose | Complex-path CamMC |
+| 02 | [DynamiCrafter](https://arxiv.org/abs/2310.12190v2) | N | Quality | UCF-101 FVD |
+| 03 | [GenWarp](https://arxiv.org/abs/2405.17251v2) | N | View | RE10K long-range PSNR |
+| 04 | [CameraCtrl](https://arxiv.org/abs/2404.02101v2) | N | Pose | RE10K T2V RotErr |
+| 05 | [CamI2V](https://arxiv.org/abs/2410.15957v3) | N | Pose | RE10K I2V CamMC |
+| 06 | [CameraCtrl II](https://arxiv.org/abs/2503.10592v1) | N | Pose | Mixed I2V TransErr |
+| 07 | [SEVA](https://arxiv.org/abs/2503.14489v2) | N | View | RE10K V-split PSNR |
+| 08 | [RealCam-I2V](https://arxiv.org/abs/2502.10059v2) | P | Pose | RE10K metric CamMC |
+| 09 | [EPiC](https://arxiv.org/abs/2505.21876v2) | P | Pose | RE10K I2V CamMC |
+| 10 | [Geometry Forcing](https://arxiv.org/abs/2507.07982v2) | N | Return | RE10K loop RVE |
+| 11 | [Memory Forcing](https://arxiv.org/abs/2510.03198v1) | Y | Memory | Minecraft memory LPIPS |
+| 12 | [DaS](https://arxiv.org/abs/2501.03847v2) | P | Pose | RE10K small-motion RotErr |
+| 13 | [Context as Memory](https://arxiv.org/abs/2506.03141v2) | N | Return | UE5 return LPIPS |
+| 14 | [PanoWan](https://arxiv.org/abs/2505.22016v2) | N | Geometry | Longitude seam error |
+| 15 | [CamCloneMaster](https://arxiv.org/abs/2506.03140v2) | N | Pose | RE10K/Koala CamMC |
+| 16 | [ViewRope](https://arxiv.org/abs/2602.07854v3) | N | Return | ViewBench 30 deg LCE |
+| 17 | [UCPE](https://arxiv.org/abs/2512.07237v2) | N | Pose | RE10K zero-shot RotErr |
+| 18 | [UCM](https://arxiv.org/abs/2602.22960v2) | Y | Return | Cycle LPIPS |
+| 19 | [LIVE](https://arxiv.org/abs/2602.03747v1) | N | Quality | RE10K 0-200f LPIPS |
+| 20 | [Causal Forcing](https://arxiv.org/abs/2602.02214v6) | N | Quality | VBench aggregate |
+| 21 | [World-R1](https://arxiv.org/abs/2604.24764v4) | N | Geometry | 3DGS fit PSNR |
+| 22 | [RELIC](https://arxiv.org/abs/2512.04040v1) | N | Pose | Action RPE translation |
+| 23 | [WorldPack](https://arxiv.org/abs/2512.02473v3) | N | Return | LoopNav ABCA-50 LPIPS |
+| 24 | [Infinite-World](https://arxiv.org/abs/2602.02393v2) | N | Memory | Human memory rank |
+| 25 | [AnchorWeave](https://arxiv.org/abs/2602.14941v1) | Y | Return | Partial revisit PSNR |
+| 26 | [ViewCrafter](https://arxiv.org/abs/2409.02048v1) | Y | View | RE10K hard-view LPIPS |
+| 27 | [GEN3C](https://arxiv.org/abs/2503.03751v1) | Y | View | RE10K single-image PSNR |
+| 28 | [VMem](https://arxiv.org/abs/2506.18903v3) | Y | Return | Tanks cycle LPIPS |
+| 29 | [WorldMem](https://arxiv.org/abs/2504.12369v3) | N | Memory | Minecraft 600+100 LPIPS |
+| 30 | [EvoWorld](https://arxiv.org/abs/2510.01183v1) | Y | Return | Unity loop LMSE |
+| 31 | [Spatia](https://arxiv.org/abs/2512.15716v1) | Y | Return | WorldScore loop LPIPS-C |
+| 32 | [WorldReel](https://arxiv.org/abs/2512.07821v1) | N | Quality | SpatialVid FVD |
+| 33 | [WVD](https://arxiv.org/abs/2412.01821v1) | V | Geometry | Single-image 3D KPM |
+| 34 | [Geo4D](https://arxiv.org/abs/2504.07961v2) | N | Geometry | Sintel depth AbsRel |
+| 35 | [UniFuture](https://arxiv.org/abs/2503.13587v2) | N | Quality | nuScenes FVD |
+| 36 | [TrajectoryCrafter](https://arxiv.org/abs/2503.05638v1) | P | View | iPhone novel-view LPIPS |
+| 37 | [DeepVerse](https://arxiv.org/abs/2506.01103v1) | Y | Quality | 120f VBench background |
+| 38 | [Aether](https://arxiv.org/abs/2503.18945v3) | N | Quality | Action VBench background |
+| 39 | [VerseCrafter](https://arxiv.org/abs/2601.05138v2) | P | Motion | VerseControl4D ObjMC |
+| 40 | [NeoVerse](https://arxiv.org/abs/2601.00393v2) | P | Quality | Novel-view VBench background |
+| 41 | [ReCapture](https://arxiv.org/abs/2411.05003v1) | P | View | Kubric-4D PSNR |
+| 42 | [ReCamMaster](https://arxiv.org/abs/2503.11647v2) | N | Pose | WebVid camera RotErr |
+| 43 | [LiveWorld](https://arxiv.org/abs/2603.07145v2) | Y | Event | LiveBench return 2 VQA-Acc |
+| 44 | [PERSIST](https://arxiv.org/abs/2603.03482v2) | Y | Quality | Luanti 600f FVD |
+| 45 | [WorldStereo](https://arxiv.org/abs/2603.02049v1) | Y | View | Dual-memory PSNR |
+| 46 | [MosaicMem](https://arxiv.org/abs/2603.17117v1) | Y | Memory | Matching-region LPIPS |
+
+## Datasets
+
+| Resource | Geometric information | Limitation |
+|---|---|---|
+| [RealEstate10K](https://google.github.io/realestate10k/) | Recovered poses, relative scale | Motion magnitude lacks a common metric unit |
+| [ACID](https://infinite-nature.github.io/) | Aerial SfM, relative scale | Limited repeat coverage of a controlled event |
+| [RealCam-Vid](https://github.com/ZGCTroy/RealCam-Vid) | Poses rescaled by metric depth | A scale error can affect an entire trajectory |
+| [Princeton365](https://doi.org/10.1109/iccv51701.2025.00717) | Reference poses from a camera rig | A precise path supplies no action alternatives |
+| [MultiCamVideo](https://doi.org/10.1109/ICCV51701.2025.01376) | Virtual cameras in a shared scene | Changing the camera replays the same action |
+| [Virtual KITTI 2](https://arxiv.org/abs/2001.10773) | Virtual stereo rig, metric baseline | Variants reuse the same underlying roads |
+| [KITTI odometry](https://www.cvlibs.net/datasets/kitti/eval_odometry.php) | Calibrated stereo, metric trajectory | Only 11 sequences have public training poses |
+| [Waymo Open, Perception](https://waymo.com/open/about/) | Calibrated camera rig and ego pose | A logged turn gives no alternative outcome |
+| [Argoverse 2, Sensor](https://www.argoverse.org/av2.html) | Ring cameras and stereo, metric frame | Observed actors respond to one driving policy |
+| [CO3D](https://doi.org/10.1109/iccv48922.2021.01072) | Recovered object views | Static objects give little evidence of transitions |
+| [Ego4D](https://ego4d-data.org/) | First-person views, varying sensor sets | Events can leave the only available view |
+
+## Benchmarks
+
+| Resource | Task | Open question |
+|---|---|---|
+| [Tanks and Temples](https://www.tanksandtemples.org/download/) | Reconstruct a scene from a video | Return after a scene change |
+| [VBench](https://doi.org/10.1109/cvpr52733.2024.02060) | Generate clips for tailored prompts | Adherence to a calibrated path |
+| [VBench-2.0](https://arxiv.org/abs/2503.21755) | Prompts testing intrinsic faithfulness | Same entity under repeated returns |
+| [WorldModelBench](https://doi.org/10.52202/085713-1834) | Give an initial image and a task | Sensitivity to the time spent hidden |
+| [WorldScore](https://doi.org/10.1109/iccv51701.2025.02573) | Generate successive scenes along a path | Effect of memory at fixed camera motion |
+| [ViewBench](https://arxiv.org/abs/2602.07854) | Rotate and return to the initial view | Correct return under object motion |
+| [StEvo-Bench](https://doi.org/10.1007/978-3-032-37258-1_8) | Hide a process by occlusion, darkness or a camera turn | Separate tracking errors from event errors |
+| [LiveBench](https://arxiv.org/abs/2603.07145) | Revisit twice during scripted events | Generalization beyond the event scripts |
+| [Omni-WorldBench](https://arxiv.org/abs/2603.22212) | Give a first frame and an action prompt | Attribution to a specific state update |
+
+## Further reading
+
+These studies offer additional mechanisms and ways of testing them. See [context.csv](evidence/context.csv) for suggested controls. They do not enter the counts above.
+
+| Study | Status | Contribution |
+|---|---|---|
+| [OctWorld](https://eccv.ecva.net/virtual/2026/poster/3852) | ECCV 2026 | An adaptive octree fuses generated color and depth across chunks. |
+| [PPMem](https://neurips.cc/virtual/2026/loc/sydney/poster/150672) | NeurIPS 2026 | Predicted planes are merged and rendered as depth for later chunks. |
+| [WorldTrace](https://neurips.cc/virtual/2026/loc/sydney/poster/152426) | NeurIPS 2026 | Compressed context receives virtual positions within the trained range. |
+| [Space-Aware World Models](https://neurips.cc/virtual/2026/loc/paris/poster/153437) | NeurIPS 2026 | A fixed scene code and a changing agent state support navigation in static layouts. |
+| [WorldMemBench](https://zjureal.com/WorldMemBench/) | ICLR 2027 (author report) | Repeated visits probe static content and expected event transitions. |
+| [WorldProbe](https://arxiv.org/abs/2610.39721) | Preprint | An agent selects camera actions online to probe generated scenes. |
+| [Open-world evaluation](https://arxiv.org/abs/2612.45474) | Preprint | A camera orbit tests identity for familiar and unfamiliar objects. |
+
+Related surveys cover [world models](https://doi.org/10.1145/3746449), [multimodal generative models](https://doi.org/10.1109/TPAMI.2026.3690925), [3D scene generation](https://doi.org/10.1007/s11263-026-02999-6) and [spatiotemporal consistency](https://doi.org/10.1145/3802588).
 
 ## Citation
 
@@ -37,250 +146,6 @@ If you find this repository or our survey useful, please consider citing:
 ---
 
 
-## Table of Contents
-
-- [Overview](#overview)
-- [Taxonomy](#taxonomy)
-- [Comprehensive Method Comparison](#comprehensive-method-comparison)
-- [Methods by Category](#methods-by-category)
-  - [Without 3D Cache](#without-3d-cache)
-  - [With 3D Cache](#with-3d-cache)
-- [Datasets](#datasets)
-- [Benchmarks](#benchmarks)
-- [Related Surveys](#related-surveys)
-- [Citation](#citation)
-- [Star History](#star-history)
-
----
-
-## Overview
-
-<img width="6716" height="2971" alt="1" src="https://github.com/user-attachments/assets/082afe2a-5c03-492b-bf13-9eaea108ca6f" />
-
-Recent generative video models produce photorealistic clips but struggle to maintain consistent spatial structure under large camera motion or extended horizons. **GC-VWM** addresses this by integrating geometric reasoning — reprojection constraints, depth-aware warping, and spatial memory — into the generative process, enabling interactive exploration of generated worlds through precise camera control, reliable scene revisiting, and out-of-sight dynamics reasoning.
-
-We organize the field into **two primary paradigms**:
-
-| Paradigm | State Representation | Key Mechanism | Main Trade-off |
-|---|---|---|---|
-| **Without 3D Cache** | Latent state + 2D memory | Camera conditioning, geometric PE, RL/SFT alignment | Lightweight but limited geometric guarantees |
-| **With 3D Cache** | Latent + 2D + 3D memory + world state | Explicit point cloud / surfel / 3DGS / hybrid patch | Strong consistency but higher compute & memory |
-
----
-
-## Taxonomy
-
-```
-GC-VWM
-├── Without 3D Cache
-│   ├── Training-based Alignment (Geometry Forcing, Memory Forcing, LIVE)
-│   ├── Camera-control Conditioning (CameraCtrl/II, SEVA, CamI2V, RealCam-I2V, EPiC)
-│   ├── Geometry-aware Embeddings (ViewRope, UCPE, ReRoPE)
-│   └── Latent Geometry Priors (Context as Memory, Diffusion as Shader)
-└── With 3D Cache
-    ├── Point Cloud / Surfel Memory (VMem, WorldMem, EvoWorld, Spatia)
-    ├── Joint 4D Generation (WorldReel, VerseCrafter)
-    ├── 3.5D Geometry Memory (GEN3C, NeoVerse)
-    ├── Hierarchical / Compressed Memory (Infinite-World, RELIC)
-    ├── Unified Camera–Memory (UCM, WorldStereo)
-    ├── Hybrid Patch Memory (MosaicMem)
-    └── Dynamic 3D Cache / World State (LiveWorld, PERSIST)
-```
-
----
-
-## Comprehensive Method Comparison
-
-*44 methods surveyed, covering 2024–2026. Venues listed where confirmed.*
-
-| Method | Year | Venue | Paradigm | Geo. Rep. | Temp. Model | Cam. Anno. | Training Strategy |
-|---|---|---|---|---|---|---|---|
-| MotionCtrl | 2024 | SIGGRAPH | w/o 3D | Camera cond. | Diffusion | Yes | End-to-end |
-| DynamiCrafter | 2024 | ECCV | w/o 3D | Image cond. | Diffusion | No | Temporal prior |
-| GenWarp | 2024 | NeurIPS | w/o 3D | Latent warp | Diffusion | Yes | Cross-view attn. |
-| CameraCtrl | 2024 | ICLR'25 | w/o 3D | Pose cond. | Diffusion | Yes | Plug-and-play |
-| CamI2V | 2024 | arXiv | w/o 3D | Epipolar attn. | Diffusion | Yes | Fine-tuning |
-| CameraCtrl-II | 2025 | ICCV | w/o 3D | Pose cond. | Diffusion | Yes | Plug-and-play |
-| SEVA | 2025 | ICCV | w/o 3D | Implicit | Diffusion | Yes | End-to-end |
-| RealCam-I2V | 2025 | ICCV | w/o 3D | Metric depth | Diffusion | Yes | Metric-scale align. |
-| EPiC | 2025 | arXiv | w/o 3D | Anchor video | Diffusion | No | Anchor-ControlNet |
-| Geo. Forcing | 2025 | ICLR'26 | w/o 3D | Latent align. | Diffusion | Yes | Geo. feature align. |
-| Mem. Forcing | 2025 | arXiv | w/o 3D | Latent memory | Diffusion | Yes | Memory supervision |
-| DaS | 2025 | SIGGRAPH | w/o 3D | 3D tracking | Diffusion | Yes | Multi-task unified |
-| Context as Mem. | 2025 | SIG Asia | w/o 3D | Latent retrieval | Diffusion | Partial | Memory retrieval |
-| PanoWAN | 2025 | arXiv | w/o 3D | Spherical | Diffusion | Yes | Pano. alignment |
-| CamCloneMaster | 2025 | SIG Asia | w/o 3D | Ref. video | Diffusion | No | Motion transfer |
-| WorldPack | 2025 | arXiv | w/o 3D | Traj. memory | Diffusion | Yes | Memory comp. |
-| ViewRope | 2026 | arXiv | w/o 3D | Ray-based PE | Transformer | Yes | PE injection |
-| UCPE | 2025 | arXiv | w/o 3D | Ray encoding | Diffusion | Yes | PE injection |
-| LIVE | 2026 | arXiv | w/o 3D | Cycle cons. | Diffusion | No | Cycle-consistency |
-| AnchorWeave | 2026 | arXiv | w/o 3D | Local mem. | Diffusion | Yes | Anchor retrieval |
-| ViewCrafter | 2024 | arXiv | w/ 3D | Point cloud | Diffusion | Yes | View cond. |
-| GEN3C | 2025 | CVPR | w/ 3D | Depth→PC | Diffusion | Yes | 3D cache cond. |
-| VMem | 2025 | ICCV | w/ 3D | Surfel memory | AR+retrieval | Yes | Plug-and-play mem. |
-| WorldMem | 2025 | NeurIPS'25 | w/ 3D | State memory | Diffusion | Yes | State-aware attn. |
-| EvoWorld | 2025 | arXiv | w/ 3D | Point cloud | Diffusion | Yes | 3D reproj. guide |
-| Spatia | 2025 | CVPR'26 | w/ 3D | SLAM PC | Diffusion | Yes | SLAM update loop |
-| WorldReel | 2025 | arXiv | w/ 3D | Pointmap+flow | Diffusion | Yes | Joint 4D gen. |
-| WVD | 2025 | CVPR | w/ 3D | XYZ images | Diffusion | Yes | Co-generation |
-| Geo4D | 2025 | ICCV | w/ 3D | Point/Ray map | Diffusion | Yes | Multi-modal align. |
-| UniFuture | 2025 | arXiv | w/ 3D | Hier. scene | Diffusion | Yes | Hierarchical |
-| TrajectoryCrafter | 2025 | ICCV | w/ 3D | Temp. PC | Diffusion | Yes | PC-guided |
-| DeepVerse | 2025 | arXiv | w/ 3D | 4D Auto-reg. | AR | Yes | Geo. conditioning |
-| Aether | 2025 | arXiv | w/ 3D | 4D Recon. | Diffusion | Yes | Action-conditioned |
-| VerseCrafter | 2026 | arXiv | w/ 3D | 3DGS traj. | Diffusion | Yes | 4D control render. |
-| NeoVerse | 2026 | arXiv | w/ 3D | 4D world | Recon. | No | Pose-free 4D |
-| ReCapture | 2025 | CVPR | w/ 3D | Depth recon. | Diffusion | Yes | Masked fine-tuning |
-| ReCamMaster | 2025 | ICCV | w/ 3D | Video cond. | Diffusion | Yes | Video conditioning |
-| RELIC | 2025 | arXiv | w/ 3D | Compressed KV | AR diffusion | Yes | Self-forcing distill. |
-| Infinite-World | 2026 | arXiv | w/ 3D | Hier. memory | AR diffusion | No | Pose-free HPMC |
-| LiveWorld | 2026 | arXiv | w/ 3D | BG+entities | State evol. | Yes | Monitor mechanism |
-| PERSIST | 2026 | arXiv | w/ 3D | Latent 3D scene | Scene evol. | Yes | 3D scene sim. |
-| UCM | 2026 | arXiv | w/ 3D | PE warping | Dual-stream DiT | Yes | Time-aware PE warp |
-| WorldStereo | 2026 | arXiv | w/ 3D | Dual geo. mem. | Diffusion | Yes | Global+spatial mem. |
-| MosaicMem | 2026 | arXiv | w/ 3D | Hybrid patch 3D | Diffusion | Yes | Patch lift+compose |
-
----
-
-## Methods by Category
-
-### Without 3D Cache
-
-#### Training-based Geometric Alignment
-
-- **Geometry Forcing** — Aligning Geometric Representations for Video Diffusion Models (ICLR 2026) [[paper]](https://arxiv.org/abs/2502.09674)
-- **Memory Forcing** — Memory Forcing for Geometry-Consistent Video World Models [[paper]](https://arxiv.org/abs/2504.04483)
-- **LIVE** — Long-horizon Video Generation via Cycle-Consistency Objective [[paper]](https://arxiv.org/abs/2603.07145)
-- **Self Forcing** — Self-Forcing: Bridging the Train-Test Gap in Autoregressive Video Generation [[paper]](https://arxiv.org/abs/2412.15089)
-- **Rolling Forcing** — Rolling Diffusion for Real-Time Long Video Generation [[paper]](https://arxiv.org/abs/2503.04244)
-- **Causal Forcing** — Causal Autoregressive Diffusion Distillation [[paper]](https://arxiv.org/abs/2603.03482)
-
-#### Camera-control Conditioning
-
-- **CameraCtrl** — Camera Motion Conditioned Video Diffusion (ICLR 2025) [[paper]](https://arxiv.org/abs/2404.02101) [[code]](https://github.com/hehao13/CameraCtrl)
-- **CameraCtrl-II** — Dynamic Scene Exploration (ICCV 2025) [[paper]](https://arxiv.org/abs/2503.10592) [[project]](https://hehao13.github.io/Projects-CameraCtrl-II/)
-- **CamI2V** — Epipolar-Geometry-Aware I2V [[paper]](https://arxiv.org/abs/2405.13048)
-- **SEVA** — Stable Virtual Camera (ICCV 2025) [[paper]](https://arxiv.org/abs/2503.12263)
-- **RealCam-I2V** — Metric-Scale Camera Control (ICCV 2025) [[paper]](https://arxiv.org/abs/2502.10218)
-- **EPiC** — Efficient Camera-Control Learning with Anchor Videos [[paper]](https://arxiv.org/abs/2503.16081)
-- **MotionCtrl** — Unified Camera and Object Motion Control (SIGGRAPH 2024) [[paper]](https://arxiv.org/abs/2312.03641)
-- **CamCloneMaster** — Reference-Video-Driven Camera Control (SIG Asia 2025) [[paper]](https://arxiv.org/abs/2503.16973)
-
-#### Geometry-aware Position Embeddings
-
-- **ViewRope** — Geometry-Aware Rotary Position Encoding [[paper]](https://arxiv.org/abs/2603.13215)
-- **UCPE** — Unified Camera Positional Encoding [[paper]](https://arxiv.org/abs/2503.02489)
-- **ReRoPE** — Repurposing Rotary Embeddings for Camera Pose [[paper]](https://arxiv.org/abs/2603.17117)
-
-#### Latent Geometry Priors
-
-- **Context as Memory** — Memory Retrieval for Spatial Coherence (SIG Asia 2025) [[paper]](https://arxiv.org/abs/2501.14537)
-- **Diffusion as Shader** — 3D-Tracking-Guided Video Diffusion (SIGGRAPH 2025) [[paper]](https://arxiv.org/abs/2501.03847)
-
-#### Reward-based Alignment
-
-- **Epipolar-DPO** — Epipolar-Geometry Reward for Diffusion [[paper]](https://arxiv.org/abs/2503.15408)
-- **VGGRPO** — Latent-Space Geometry Alignment via GRPO [[paper]](https://arxiv.org/abs/2603.22275)
-
----
-
-### With 3D Cache
-
-#### Point Cloud / Surfel Memory
-
-- **VMem** — Surfel-Indexed View Memory (ICCV 2025 Highlight) [[paper]](https://arxiv.org/abs/2506.18903) [[code]](https://github.com/runjiali-rl/vmem) [[project]](https://v-mem.github.io/)
-- **WorldMem** — Long-term Consistent World Simulation with Memory (NeurIPS 2025) [[paper]](https://arxiv.org/abs/2504.12369)
-- **EvoWorld** — Evolving 3D Memory for Panoramic Video Generation [[paper]](https://arxiv.org/abs/2504.07038)
-- **Spatia** — SLAM-Updated Point Cloud Memory (CVPR 2026) [[paper]](https://arxiv.org/abs/2503.04606)
-- **Voyager** — World-Consistent 3D Point-Cloud Generation [[paper]](https://arxiv.org/abs/2505.18762)
-
-#### Joint 4D Generation
-
-- **WorldReel** — Joint 4D RGB + Geometry Generation [[paper]](https://arxiv.org/abs/2504.07043)
-- **VerseCrafter** — 4D Geometric Control via 3DGS Trajectories [[paper]](https://arxiv.org/abs/2603.02049)
-- **WVD** — World Video Diffusion with Co-Generated XYZ (CVPR 2025) [[paper]](https://arxiv.org/abs/2501.09154)
-- **Geo4D** — Monocular 4D Reconstruction via Video Diffusion (ICCV 2025) [[paper]](https://arxiv.org/abs/2504.07596)
-- **GeometryCrafter** — Multi-Modal Geometry from Video Priors [[paper]](https://arxiv.org/abs/2504.01016)
-- **TesserAct** — Joint RGB-DN 4D World Representation [[paper]](https://arxiv.org/abs/2504.14875)
-
-#### 3.5D Geometry Memory
-
-- **GEN3C** — 3D-Informed Video Generation (CVPR 2025 Highlight) [[paper]](https://arxiv.org/abs/2503.03751) [[code]](https://github.com/nv-tlabs/GEN3C) [[project]](https://research.nvidia.com/labs/toronto-ai/GEN3C/)
-- **NeoVerse** — Pose-Free 4D World Models from Monocular Video [[paper]](https://arxiv.org/abs/2601.00393)
-- **TrajectoryCrafter** — Camera Trajectory Guided Video Generation (ICCV 2025) [[paper]](https://arxiv.org/abs/2505.12810)
-
-#### Hierarchical / Compressed Memory
-
-- **Infinite-World** — Pose-Free Hierarchical Memory Compressor [[paper]](https://arxiv.org/abs/2603.12513)
-- **RELIC** — Compressed KV Memory for Real-Time Generation [[paper]](https://arxiv.org/abs/2503.07849)
-- **MemRoPE** — Dual-Stream Memory Compression for Infinite Video [[paper]](https://arxiv.org/abs/2603.26599)
-
-#### Unified Camera–Memory Architectures
-
-- **UCM** — Unified Camera-Memory via Time-Aware PE Warping [[paper]](https://arxiv.org/abs/2603.03482)
-- **WorldStereo** — Dual Geometric Memories for Camera-Guided Generation [[paper]](https://arxiv.org/abs/2603.22212)
-
-#### Hybrid Patch Memory
-
-- **MosaicMem** — Lifted 3D Patch Memory for Diffusion-Native Conditioning [[paper]](https://arxiv.org/abs/2604.02677)
-
-#### Dynamic 3D Cache / Evolving World State
-
-- **LiveWorld** — Out-of-Sight Dynamics with Monitor-Based Evolution [[paper]](https://arxiv.org/abs/2603.13215)
-- **PERSIST** — Persistent Latent 3D Scene Simulation [[paper]](https://arxiv.org/abs/2603.22275)
-- **DeepVerse** — 4D Autoregressive World Model [[paper]](https://arxiv.org/abs/2504.10000)
-
----
-
-## Datasets
-
-| Dataset | Type | Scale | Pose | Depth | Metric | Primary Usage |
-|---|---|---|---|---|---|---|
-| [RealEstate10K](https://google.github.io/realestate10k/) | Posed video | ~80K clips | ✓ | — | — | Camera-controlled generation, NVS |
-| [ACID](https://infinite-nature.github.io/) | Aerial video | Thousands | ✓ | — | — | Outdoor camera control |
-| [RealCam-Vid](https://arxiv.org/abs/2502.10218) | Posed video | ~105K | ✓ | — | ✓ | Metric-scale camera control |
-| [Princeton365](https://arxiv.org/abs/2505.01953) | Posed video | 365 videos | ✓ | — | ✓ | High-precision pose evaluation |
-| [MultiCamVideo](https://arxiv.org/abs/2501.10706) | Synthetic multi-cam | 136K videos | ✓ | ✓ | ✓ | Multi-view consistency |
-| [Virtual KITTI 2](https://arxiv.org/abs/2001.10773) | Synthetic driving | 5 sequences | ✓ | ✓ | ✓ | Domain transfer |
-| [KITTI](http://www.cvlibs.net/datasets/kitti/) | Driving | 22 sequences | ✓ | ✓ | ✓ | Trajectory estimation |
-| [Waymo Open](https://waymo.com/open/) | Driving | 2,030 segments | ✓ | ✓ | ✓ | Driving world models |
-| [Argoverse 2](https://www.argoverse.org/av2.html) | Driving | 1,000 sequences | ✓ | ✓ | ✓ | Driving generation |
-| [CO3D](https://github.com/facebookresearch/co3d) | Object-centric | 18,619 videos | ✓ | ✓ | — | Object-level NVS |
-| [Ego4D](https://ego4d-data.org/) | Egocentric | ~3.7K hrs | Partial | Partial | — | Long-horizon ego tasks |
-
----
-
-## Benchmarks
-
-| Benchmark | Year | Target | Metrics | Focus |
-|---|---|---|---|---|
-| [Tanks & Temples](https://www.tanksandtemples.org/) | 2017 | 3D Recon. | Precision, Recall, F-score | Reconstruction accuracy |
-| [VBench](https://arxiv.org/abs/2311.17982) | 2024 | Video Gen. | 16 dims: subject/bg consist., temporal | Disentangled video quality |
-| [WorldModelBench](https://arxiv.org/abs/2504.07038) | 2025 | Video Gen. | Instruction, common sense, physics | Instruction & physics adherence |
-| [VBench-2.0](https://arxiv.org/abs/2503.21755) | 2025 | Video Gen. | 18 dims: 3D spatial, camera, physics | Prompt faithfulness |
-| [WorldScore](https://arxiv.org/abs/2504.00477) | 2025 | 3D/4D Gen. | Ctrl., quality, dynamics | Unified 3D/4D/video eval |
-| [ViewBench](https://arxiv.org/abs/2603.13215) | 2026 | Video Gen. | PSNR, SSIM, LPIPS, LCE | View consistency & loop-closure |
-| [StEvo-Bench](https://arxiv.org/abs/2603.03482) | 2026 | Video Gen. | State progress, physics | State evolution ≠ observation |
-| [LiveBench](https://arxiv.org/abs/2603.13215) | 2026 | Video Gen. | PSNR, SSIM, VQA-Acc | OOS dynamics & identity |
-| [Omni-WorldBench](https://arxiv.org/abs/2604.02677) | 2026 | Video Gen. | AgenticScore | Interactive camera & loop |
-
----
-
-## Related Surveys
-
-| Survey | Year | Scope |
-|---|---|---|
-| Tewari *et al.* — Advances in Neural Rendering | 2022 | Neural Rendering |
-| Wang *et al.* — World Models for Autonomous Driving | 2024 | General WM |
-| Ding *et al.* — Understanding World Models | 2024 | General WM |
-| Kong *et al.* — World Modeling for 3D/4D | 2025 | 3D/4D WM |
-| Cho *et al.* — Simulating the Visual World | 2025 | Visual AI |
-| **Ours** | **2026** | **GC-VWM** |
-
-
-
----
-
 ## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=AIGeeksGroup/Awesome-GC-VWM&type=Date)](https://star-history.com/#AIGeeksGroup/Awesome-GC-VWM&Date)
@@ -295,4 +160,4 @@ We welcome contributions! Please feel free to submit a Pull Request to add new p
 
 **Maintained by:** [Zida Yang](https://github.com/yzd2002) and co-authors.
 
-**Last updated:** April 2026
+**Last updated:** 31 December 2026

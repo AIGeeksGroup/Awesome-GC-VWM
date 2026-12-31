@@ -1,0 +1,130 @@
+"""Recount retained records and check the sensitivity analyses. Python 3.8+."""
+import csv
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+
+def read(filename):
+    with Path(__file__).with_name(filename).open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def verify(label, value, expected):
+    if value != expected:
+        raise ValueError(f"{label}: got {value}, expected {expected}")
+    print(f"{label}: {value}")
+
+
+def breakdown(records, reference):
+    for key, target in reference.items():
+        verify(key, dict(Counter(row[key] for row in records)), target)
+    codes = Counter(row["diagnostic"] for row in records)
+    families = {k.split("-")[0] if k.startswith("Train-") else k for k in codes}
+    return (len(records), len(codes), len(families), sum(n == 1 for n in codes.values()))
+
+
+def test_choices(rows):
+    """Change one outcome at a time, with every other choice held fixed."""
+    returns = {r["id"] for r in rows if r["task"] == "Return"}
+    events = {r["id"] for r in rows if r["task"] == "Event"}
+    verify("Partial revisit", [r["id"] for r in rows
+           if r["task"] == "Return" and "partial revisit" in r["A5"].lower()], ["25"])
+    verify("Selected event", sorted(events), ["43"])
+    routes = returns - {"25"}
+    verify("Return paths", sorted(routes), ["10", "13", "16", "18", "23", "28", "30", "31"])
+    y = {r["id"] for r in rows if r["C"] == "Y"}
+    n = {r["id"] for r in rows if r["C"] == "N"}
+    for label, ret, evt, expected in [
+        ("Selected", returns, events, (5, 4, 9, 1, 1)),
+        ("Require a return path", routes, events, (4, 4, 8, 1, 1)),
+        ("ID 43 first-return background PSNR", returns | {"43"}, events - {"43"},
+         (6, 4, 10, 0, 0)),
+    ]:
+        verify(label + " (Return in Y, N, all and Event in Y, all)",
+               (len(ret & y), len(ret & n), len(ret), len(evt & y), len(evt)), expected)
+
+    historical = {r["id"] for r in rows if r["group"] == "With"}
+    broad = {r["id"] for r in rows if r["C"] in {"Y", "P", "V"}}
+    verify("WVD and NeoVerse selected uses",
+           [(r["id"], r["C"]) for r in rows if r["id"] in {"33", "40"}],
+           [("33", "V"), ("40", "P")])
+    for label, group, expected in [
+        ("Retained reads", y, (13, 10, 3, 11, 5)),
+        ("Count progressive uses of IDs 33 and 40", y | {"33", "40"}, (15, 12, 3, 9, 5)),
+        ("Count all proxies and the optional read", broad, (21, 15, 6, 6, 5)),
+    ]:
+        verify(label + " (total, shared, added, removed, selected returns)",
+               (len(group), len(group & historical), len(group - historical),
+                len(historical - group), len(group & returns)), expected)
+    verify("Added in broad group", sorted(broad - historical), ["08", "09", "11", "12", "18", "25"])
+    verify("Removed in broad group", sorted(historical - broad), ["29", "32", "34", "35", "38", "42"])
+
+
+def penalty_sensitivity():
+    """ViCoDR, arXiv 2511.18991v2, Table 4 and Appendix B.3, DL3DV."""
+    # Equal sequence weights. The underlying reconstructions stay fixed.
+    p0 = Decimal("4.3")
+    delta = Decimal("2.023") - Decimal("2.119")
+    failure_delta = (1 - Decimal("0.691")) - (1 - Decimal("0.634"))
+    verify("Rotation difference at p = 4.3", delta, Decimal("-0.096"))
+    verify("Rotation difference at p = 2", delta + failure_delta * (2 - p0), Decimal("0.0351"))
+    verify("Approximate break-even penalty", round(p0 - delta / failure_delta, 2), Decimal("2.62"))
+    # Table A6 keeps only clips reconstructed by all compared methods.
+    verify("Difference on common successes", Decimal("0.773") - Decimal("0.725"), Decimal("0.048"))
+
+
+def check():
+    rows = read("records.csv")
+    if [r["id"] for r in rows] != [f"{i:02d}" for i in range(1, 47)]:
+        raise ValueError("Expected IDs 01 through 46 in order")
+    if any(not r["A" + str(i)] for r in rows for i in range(1, 6)):
+        raise ValueError("Missing design or evidence field")
+    keep = [r for r in rows if r["tier"] in {"1", "2"}]
+    print("All records")
+    summary = breakdown(rows, {
+        "group": {"Without": 25, "With": 21},
+        "tier": {"1": 27, "2": 8, "3": 11},
+        "C": {"Y": 13, "N": 25, "P": 7, "V": 1},
+        "task": {"Pose": 11, "View": 7, "Return": 9, "Memory": 4,
+                 "Quality": 9, "Geometry": 4, "Motion": 1, "Event": 1}})
+    label = "Records, diagnostic rows, families, singletons"
+    verify(label, summary, (46, 15, 12, 4))
+    verify("Group among Y", dict(Counter(r["group"] for r in rows if r["C"] == "Y")),
+           {"With": 10, "Without": 3})
+    print("Original tiers 1 and 2")
+    summary = breakdown(keep, {
+        "group": {"Without": 18, "With": 17},
+        "C": {"Y": 6, "N": 21, "P": 7, "V": 1}})
+    verify(label, summary, (35, 12, 10, 3))
+    for data, expected in [(rows, (5, 4)), (keep, (2, 2))]:
+        returns = Counter(r["C"] for r in data if r["task"] == "Return")
+        verify(f"Return fidelity tests among {len(data)} records", dict(returns),
+               dict(zip(("Y", "N"), expected)))
+        verify("Hidden event with a spatial read",
+               sum(r["task"] == "Event" and r["C"] == "Y" for r in data), 1)
+    print("Sensitivity to the chosen outcome and definition of a read")
+    test_choices(rows)
+    print("Sensitivity to the price of failed pose recovery")
+    penalty_sensitivity()
+    print("Systems evidence")
+    systems = read("systems.csv")
+    verify("Aligned method IDs", [(r["id"], r["method"]) for r in systems] ==
+           [(r["id"], r["method"]) for r in rows], True)
+    verify("Timed operations", sum(r["time"] != "NR" for r in systems), 34)
+    verify("ID 08 external KITTI inference", systems[7]["time"], "9.8 s, KITTI (ext.)")
+    verify("ID 13 context length in the speed test", systems[12]["operation"], "20 context frames")
+    verify("Memory", dict(Counter(r["memory_class"] for r in systems)),
+           {"Use or peak": 15, "Capacity": 2, "NR": 29})
+    verify("Training or fitting information",
+           sum(r["training"] not in ("", "NR", "N/A") for r in systems), 46)
+    verify("Outputs or settings", dict(Counter(r["span"] if r["span"] in ("NR", "N/A")
+                                 else "reported" for r in systems)),
+           {"reported": 45, "N/A": 1})
+    verify("Additional external measurements",
+           [r["id"] for r in read("external_costs.csv")], ["07", "08", "15", "28", "31", "36", "43"])
+    verify("Context studies", len(read("context.csv")), 7)
+
+
+if __name__ == "__main__":
+    check()

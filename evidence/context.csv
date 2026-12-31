@@ -1,0 +1,8 @@
+study,status,source,contribution,proposed_test
+OctWorld,ECCV 2026,https://eccv.ecva.net/virtual/2026/poster/3852,An adaptive octree fuses generated color and depth across chunks.,Revisit a thin structure at two distances. Check its survival at each map resolution.
+PPMem,NeurIPS 2026,https://neurips.cc/virtual/2026/loc/sydney/poster/150672,Predicted planes are merged and rendered as depth for later chunks.,Compare a planar wall and a curved object with identical projected area.
+WorldTrace,NeurIPS 2026,https://neurips.cc/virtual/2026/loc/sydney/poster/152426,Compressed context receives virtual positions within the trained range.,Hold the stored content fixed and vary only the positions used to address it.
+Space-Aware World Models,NeurIPS 2026,https://neurips.cc/virtual/2026/loc/paris/poster/153437,A fixed scene code and a changing agent state support navigation in static layouts.,Change the layout after its initial encoding. Revisit both affected and unaffected locations.
+WorldMemBench,ICLR 2027 (author report),https://zjureal.com/WorldMemBench/,Repeated visits probe static content and expected event transitions.,Match the delay across moving and stationary cases and report their visibility interaction.
+WorldProbe,Preprint,https://arxiv.org/abs/2610.39721,An agent selects camera actions online to probe generated scenes.,Replay the same path open loop to separate errors in exploration from errors in rendering.
+Open-world evaluation,Preprint,https://arxiv.org/abs/2612.45474,A camera orbit tests identity for familiar and unfamiliar objects.,Score the initial and opposite sides separately. An accurate return can hide an inconsistent back view.
