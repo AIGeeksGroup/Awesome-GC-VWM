@@ -1,22 +1,14 @@
-# Exploratory AI labels for column C
+# Record of AI use after the design matrix was fixed
 
-On 31 December 2026 we compared two outputs from the same AI model with the existing design labels. The sessions classified one field of the 46 retained entries. They made no screening decisions and supplied no human ratings. Codex had assisted with extracting evidence and drafting the revised matrix labels and rationales. Those labels were fixed before these additional sessions and remained unchanged. [The main analysis and its sensitivity to two choices](README.md#which-designs-count) can be reproduced from records.csv alone.
+On 31 December 2026 two further sessions of OpenAI Codex (GPT-6) explored how the same evidence could lead to different readings of column C. The same model had helped extract source evidence and draft labels and reasons. Shared inputs and model errors preclude independent validation. Neither session screened papers, changed the matrix or measured agreement between people.
 
-## Two readings of the same papers
+The prompt specified the iterative procedures for ViewCrafter and GEN3C. Both sessions nevertheless relied on gaps in the selected tests to classify reuse as optional. This prompted the [post hoc sensitivity calculation](README.md#which-designs-count) on the existing matrix. The calculation reads only records.csv. The archived labels are excluded from the analysis.
 
-Two separate OpenAI Codex sessions using the same model (GPT-6) received the instructions below. Each had a different fixed order. Neither was given the survey classifications, method groups, rationales, totals or the other session’s output. The method names, selected variants, test protocols, metrics, paper versions and section and table links were visible. Both sessions had the same starting passages and access to the article text, including tables. The UCM implementation was available as text. Selecting the passages and configurations in advance can influence both readings.
+## Materials
 
-The protocol and inputs were fixed before these two runs. The design codes already existed. No new human assessment was collected. A shared model, selected passages and prior training can all induce correlated errors. The outputs are provided for inspection. A new generation may differ. No parameters were fitted or model weights changed for this check.
+The sessions received the same selected passages and article texts in different orders. Each could see the method, variant, test protocol, metric and paper version, including links to the design and results. Neither saw the matrix labels or the other session’s output. Selecting the procedures and source passages in advance can influence both readings. The instructions at the end of this file and the input digests were fixed before the two runs. A new generation may differ.
 
-| Reading | Y | P | V | N | U | Return outcomes in Y | Event outcomes in Y |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Survey design matrix | 13 | 7 | 1 | 25 | 0 | 5 | 1 |
-| Session A | 11 | 8 | 2 | 25 | 0 | 5 | 1 |
-| Session B | 11 | 7 | 3 | 25 | 0 | 5 | 1 |
-
-Both sessions assigned Y to the same 11 entries. They differed from one another at IDs 21 and 33. Both assigned V to IDs 26 and 27, where the matrix uses Y for the iterative design. These are the only four IDs for which the three primary labels do not all coincide. Alternative labels are recorded separately and do not enter any count. A numerical match alone gives no guarantee that a code is correct.
-
-## Four decisions to inspect
+## Four cases where the labels differed
 
 | ID | Matrix / A / B | Why the distinction matters |
 |---|---|---|
@@ -25,11 +17,9 @@ Both sessions assigned Y to the same 11 entries. They differed from one another 
 | 27 · GEN3C | Y / V / V | The [long-video procedure](https://arxiv.org/html/2503.03751v1#A1.SS1) renders an enlarged cache for a later chunk. The [single-view experiment](https://arxiv.org/html/2503.03751v1#S5.SS2) does not establish that it crosses a chunk boundary. |
 | 33 · WVD | V / N / V | [Accumulating points](https://arxiv.org/html/2412.01821v1#S4.SS3) is described as an option. The [single-image evaluation](https://arxiv.org/html/2412.01821v1#S5.SS2) concerns jointly predicted RGB and XYZ. We do not infer that this score required a later read. |
 
-The prompt explicitly requested the iterative configurations for 26 and 27. Both sessions nevertheless cited gaps in the test descriptions when assigning V. That reasoning mixes two questions. A view score can leave reuse uncertain even when the specified design requires it. The matrix keeps Y in both cases. The separate calculation sets aside their contributions to Y to show the effect of this ambiguity, without adopting either session’s labels. The resulting 11 entries have no special status as verified runs. The checks cannot recover human judgments or establish the reliability of screening or classification.
-
 ## Files and reproduction
 
-In [recoding.csv](recoding.csv), join on the two-digit ID in [records.csv](records.csv). The fields ending in A or B give presentation order, primary code, optional alternative, locator, link and short evidence note. The links and text digests were added after the sessions. The task counts reuse the outcome column of the survey. Run `python3 check.py` to recalculate them and compare the ID sets offline. This step does not invoke an AI system.
+[recoding.csv](recoding.csv) preserves the two outputs by ID in [records.csv](records.csv). Fields ending in A and B give presentation order, label, alternative, locator, source link and reason. Links and text digests were added after the sessions. [prepare_inputs.py](prepare_inputs.py) reconstructs the packets from local sources. The analysis script does not require these files.
 
 To reconstruct the source packets locally, supply the arXiv HTML version for each ID named in the design links as `01.html` through `46.html`, plus [the pinned UCM implementation](https://github.com/HumanAIGC/UCM/blob/8fb7a26905baccb608f5e2599c516d61adf9176f/ucm/pipeline.py) as `18.py`. The preparation script treats this file as data. Run `python3 prepare_inputs.py LOCAL_SOURCES NEW_DIRECTORY` with Beautiful Soup 4 and lxml (tested with 4.15.0 and 6.2.1). It extracts the starting passages and normalized article text. Compare the SHA-256 fields for those two inputs before attributing a discrepancy to the model. The materials do not redistribute the articles. Session A used shuffle seed 1046 and session B used 2046 in Python. The exact orders are in the CSV.
 

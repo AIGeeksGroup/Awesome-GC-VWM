@@ -21,8 +21,6 @@ ID 43 in [records.csv](records.csv) uses the event score. The two measures above
 | [systems.csv](systems.csv) | One record per ID | Read each timing with its operation, hardware, units and caveats. |
 | [external_costs.csv](external_costs.csv) | Seven external runs or adaptations | Check measurements from a different team. B denotes a baseline and R an adaptation or reimplementation. |
 | [context.csv](context.csv) | Seven further studies | The last column gives proposed tests. These examples are outside the fixed counts. |
-| [recoding.csv](recoding.csv) | Two new machine readings for each ID | Compare the primary labels, alternatives, evidence links, reading order and input digests. |
-| [recoding.md](recoding.md) | Scope, method and instructions | See the selected configurations and [optional input preparation script](prepare_inputs.py). |
 | [check.py](check.py) | Python 3.8 or later | Reproduce the counts, changes of outcome and failure-penalty calculation. No downloads or third-party packages are required. |
 
 ```sh
@@ -47,7 +45,7 @@ Restricting the current coding to the 44 shared names leaves 13 retained 3D read
 
 ## How to check a decision
 
-The survey carried forward the 46 entries and their historical categories. OpenAI Codex (GPT-6) assisted with extracting source evidence and drafting the revised design labels and their rationales. The two additional sessions described in [the protocol](recoding.md) took place after the matrix had been fixed. Neither session screened papers or determined the matrix labels. No new paired human assessment was collected.
+The 46 entries and their historical categories come from the original survey. We used OpenAI Codex (GPT-6) to help extract evidence and draft the revised labels and reasons. After the matrix was fixed, two further runs of the same model on the same sources prompted a sensitivity analysis of entries 26 and 27. They supplied no independent validation and made no screening or matrix decisions. We preserve the [instructions and exploratory outputs](recoding.md) as a record of AI use. The counting script does not read those files.
 
 Each row of [records.csv](records.csv) has two separate source links. Follow `design_source` to the mechanism, then check `rationale` against the code C. Follow `test_source` to the table for the selected A5 observation. Read the variant, protocol, metric, direction and value together. The two links use the same paper version. A test can cover only one part of a method. For UCM the implementation links below provide additional evidence of persistence.
 
@@ -59,7 +57,7 @@ For example, [Geometry Forcing, §4.3](https://arxiv.org/html/2507.07982v2#S4.SS
 |---|---|---|
 | Which records enter the comparison? | Each of the 46 records has a citation key and historical classification. The web columns identify entries from an earlier list. | The lists document membership. Neither contains the original search log, screening scripts or individual exclusions. |
 | Why was a method assigned a code? | The rationale and linked sources give the basis for the current interpretation. | A final label does not show how individual assessors arrived at it. |
-| Which findings depend on a particular definition or example? | Run [check.py](check.py) on the five CSV files to reproduce the counts under the stated alternatives. | These calculations cannot identify missed studies or establish how reliably other readers would code the same papers. |
+| Which findings depend on a particular definition or example? | Run [check.py](check.py) on the four survey CSV files to reproduce the counts under the stated alternatives. | These calculations cannot identify missed studies or establish how reliably other readers would code the same papers. |
 
 **Correction.** The available files and repository history preserve the screening totals and the 46 final entries. We found no paired decisions before reconciliation, joint counts or disagreement log. We withdraw the earlier account of independent screening and coding by two authors and joint resolution of differences, along with both agreement estimates, five-axis label overlap and the count, examples and explanation of disagreements. We also correct the earlier statement that the original decision matrix, rationales, logs, scripts, versioned bibliography, overlap matrix and frozen snapshots were public. The current files document the retained entries. We cannot verify the 78 full-text exclusions individually or estimate human agreement. No new screening was conducted.
 
@@ -84,7 +82,7 @@ Choose the procedure first. Trace what is stored and which later step reads it. 
 - [ViewCrafter (26), §III-D](https://arxiv.org/html/2409.02048v1#S3.SS4) back-projects generated views and uses the enlarged cloud on the next camera move. [The hard-view result](https://arxiv.org/html/2409.02048v1#S3.T1) does not specify whether that later step ran.
 - [GEN3C (27), Appendix A.1](https://arxiv.org/html/2503.03751v1#A1.SS1) updates the cache with points from one chunk for use in the next. [The single-image result](https://arxiv.org/html/2503.03751v1#S5.T1) does not establish that generation crossed a chunk boundary.
 
-Both iterative modes require the later read. Both design codes therefore remain Y. The two [exploratory AI outputs](recoding.md) assigned V in these cases, citing the ambiguity in the selected tests. This motivated the following post hoc calculation. Keep the entire inventory, all tasks and the other 44 design decisions fixed.
+Both iterative procedures require a later read. The two Y labels therefore describe the designs. To see how much the classification of these cases matters, we set aside their contributions one at a time and together, keeping all 46 entries and their selected outcomes.
 
 | Y assignments set aside | Entries | Designs counted in Y | View in Y | Return in Y | Event in Y |
 |---|---:|---:|---:|---:|---:|
@@ -93,21 +91,22 @@ Both iterative modes require the later read. Both design codes therefore remain 
 | 27 | 46 | 12 | 2 | 5 | 1 |
 | 26 and 27 | 46 | 11 | 1 | 5 | 1 |
 
-**11 is conditional.** It is the remainder when both assignments are withheld. It gives no count of verified executions. Both rows are View, so the Return IDs (18, 25, 28, 30 and 31) and Event ID (43) stay the same by construction. Their shares of Y change. Deleting the entries entirely would also change the denominator to 44.
+The two entries both measure novel-view synthesis. Setting their labels aside leaves 11 other designs in Y. Return still covers IDs 18, 25, 28, 30 and 31. Event still covers ID 43. The shares change because the size of Y changes. Neither tally establishes which steps ran in a benchmark. Deleting both entries also changes the denominator to 44.
 
-Run `python3 check.py --design-only` in this directory. This calculation needs only [records.csv](records.csv). The full command `python3 check.py` separately recounts the [saved AI outputs](recoding.csv). Neither command calls a model.
+Run `python3 check.py --design-only` in this directory using [records.csv](records.csv) alone. The full command `python3 check.py` checks all four survey CSV files offline.
 
 ## What changes when we choose a different outcome?
 
-The primary coding assigns one outcome to each record. Eight experiments use a return path. [AnchorWeave (25), §4.1](https://arxiv.org/html/2602.14941v1#S4.SS1) calls its test a partial revisit. Of 70 sampled frames, 21 supply context and 49 are targets. It requires no closed path. For [LiveWorld (43), Table 1](https://arxiv.org/html/2603.07145v2#S4.T1), we select the second same-pose event score (54.620% VQA accuracy). The study also reports first-return background PSNR at the same pose (20.071 dB). Each alternative below changes only one choice.
+For each entry we select one outcome from the developers’ own study. Eight experiments use a return path. [AnchorWeave (25), §4.1](https://arxiv.org/html/2602.14941v1#S4.SS1) calls its test a partial revisit. Of 70 sampled frames, 21 supply context and 49 are targets. It requires no closed path. For [LiveWorld (43), Table 1](https://arxiv.org/html/2603.07145v2#S4.T1), we select the second same-pose event score (54.620% VQA accuracy). The study also reports first-return background PSNR at the same pose (20.071 dB). Each alternative below changes only one choice.
 
 | Outcome rule | Return in Y | Return in N | All Return | All Event |
 |---|---:|---:|---:|---:|
 | Selected outcomes | 5 | 4 | 9 | 1 |
 | Require a return path and exclude 25 from Return | 4 | 4 | 8 | 1 |
-| Keep 25 and use background PSNR for 43 | 6 | 4 | 10 | 0 |
+| Use background PSNR for 43 | 6 | 4 | 10 | 0 |
+| Use the LiveWorld team’s event result for Spatia (31) | 4 | 4 | 8 | 2 |
 
-The last row still describes the same literature. Changing the selected outcome removes the only Event entry from the tally even though the event experiment remains available.
+The last row changes the source as well as the outcome. [Spatia, Table 6](https://arxiv.org/html/2512.15716v1#S4.T6) reports loop LPIPS-C of 0.259 after six clips. [LiveWorld, Table 1](https://arxiv.org/html/2603.07145v2#S4.T1) reports 14.655% on event questions for its own implementation of Spatia at the second same-pose return. Taking the latter result instead moves ID 31 from Return to Event. Both Event entries then come from the LiveWorld study. The two metrics answer different questions.
 
 ## Which records change groups?
 
