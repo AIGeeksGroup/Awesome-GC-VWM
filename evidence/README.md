@@ -4,7 +4,16 @@ This snapshot separates the state a generator reads from the outcome that a stud
 
 ## Start with one example
 
-Find VMem (28) in [records.csv](records.csv). Column C asks whether the configuration reads a retained spatial state. A5 names one published test. A return-leg image comparison concerns visible content. It cannot by itself establish that an object moved correctly while hidden. Compare the event test for LiveWorld (43). The eight task categories describe selected observations. A method can support other tasks.
+On the second return to the same camera pose, which version of LiveWorld does better? The answer depends on the question. These values come from [Duan et al., Table 3](https://arxiv.org/html/2603.07145v2#S4.T3), rows *w/o Event Evo.* and *Full*.
+
+| Measure | Event evolution off | Full model | Full minus off | Preferred result |
+|---|---:|---:|---:|---|
+| Accuracy on scripted event questions | 13.985% | 54.620% | +40.635 percentage points | Full model |
+| Background LPIPS (lower is better) | 0.315 | 0.330 | +0.015 | Event evolution off |
+
+The background comparison favors the version that answers fewer event questions correctly. Neither measure observes the trajectory while the object is hidden. The source gives different second-return background PSNR values in [Table 1](https://arxiv.org/html/2603.07145v2#S4.T1) and Table 3. This comparison uses only measures for which the two tables agree on the full model.
+
+ID 43 in [records.csv](records.csv) uses the event score. The two measures above come from the same study and contribute one entry to the survey. The script checks the full-model score against the CSV and computes the two differences from the published values.
 
 | File | Unit | Use |
 |---|---|---|
@@ -48,7 +57,7 @@ For example, [Geometry Forcing, §4.3](https://arxiv.org/html/2507.07982v2#S4.SS
 | Why was a method assigned a code? | The rationale and linked sources give the basis for the current interpretation. | The final labels do not preserve the two assessors’ decisions before adjudication or the joint counts needed to estimate agreement. |
 | Which findings depend on a particular definition or example? | Run [check.py](check.py) on the four CSV files to reproduce the counts under the stated alternatives. | These calculations cannot identify missed studies or establish how reliably other readers would code the same papers. |
 
-The available files and repository history do not support the earlier estimates of agreement, label overlap or the number and causes of disagreements. Those claims have been withdrawn. The revised coding is retrospective and has no independent agreement estimate.
+The earlier description attributed agreement to independent assessments by two authors. The available files and public history preserve final labels and totals, but no paired decisions, joint counts or disagreement log. They do not establish how the figures were calculated or why these records are unavailable. We withdraw both agreement estimates, the five-axis label overlap score and the count, examples and explanation of disagreements. We also correct the earlier availability statement. The original logs, screening scripts, individual decisions, survey overlap matrix and frozen snapshots were not found in the public history examined. The revised classifications have no independent agreement estimate.
 
 ## How to read the codes
 

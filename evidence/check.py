@@ -120,6 +120,22 @@ def check_sources(rows):
                 sum(r["task"] == "Event" for r in y), sum(r["group"] == "Without" for r in y)), expected)
 
 
+def liveworld_contrast(rows):
+    """Duan et al., arXiv:2603.07145v2, Table 3, same pose, second return."""
+    record = next(r for r in rows if r["id"] == "43")
+    verify("LiveWorld outcome", (record["metric"], record["protocol"]),
+           ("VQA-Acc", "LiveBench, same pose R2"))
+    # Table 3 rows w/o Event Evo. and Full. Table 1 repeats the Full row
+    # for these two measurements. Exclude the conflicting PSNR cell.
+    vqa_off, vqa_full = Decimal("13.985"), Decimal("54.620")
+    lpips_off, lpips_full = Decimal("0.315"), Decimal("0.330")
+    verify("Full model, event accuracy (%)", Decimal(record["value"]), vqa_full)
+    verify("Event accuracy, full minus off (percentage points)",
+           vqa_full - vqa_off, Decimal("40.635"))
+    verify("Background LPIPS, full minus off (lower is better)",
+           lpips_full - lpips_off, Decimal("0.015"))
+
+
 def penalty_sensitivity():
     """ViCoDR, arXiv 2511.18991v2, Table 4 and Appendix B.3, DL3DV."""
     # Equal sequence weights. The underlying reconstructions stay fixed.
@@ -167,6 +183,7 @@ def check():
     check_versions(rows)
     check_sources(rows)
     print("Sensitivity to the price of failed pose recovery")
+    liveworld_contrast(rows)
     penalty_sensitivity()
     print("Systems evidence")
     systems = read("systems.csv")

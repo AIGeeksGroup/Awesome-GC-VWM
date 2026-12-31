@@ -26,7 +26,7 @@ A curated and continuously updated list of papers, datasets, and benchmarks for 
 
 [Methods](#methods) · [Datasets](#datasets) · [Benchmarks](#benchmarks) · [Further reading](#further-reading) · [Citation](#citation)
 
-What happens when a camera turns away from a moving object and then comes back? An earlier image can be an excellent reference for the wall and a poor reference for the object. We separate the state a method reads from the evidence its evaluation provides.
+When the camera returns, did the room stay the same? Did the event progress while it was out of sight? In [one same-pose comparison](evidence/README.md#start-with-one-example), the answers favor different versions of a model. We pair a description of what each generator reads with a test of what it produces.
 
 - The [design matrix](evidence/records.csv) covers 46 methods and components, with separate links to the mechanism and the selected result, the reason for the read code, and the reported metric and setting.
 - The [systems inventory](evidence/systems.csv) records a time or rate for 34 of 46 entries, identifies the operation timed and separates device recommendations from measured memory. Seven [external measurements](evidence/external_costs.csv) identify the reporting teams and test settings.
