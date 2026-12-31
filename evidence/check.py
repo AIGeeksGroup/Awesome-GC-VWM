@@ -61,6 +61,39 @@ def test_choices(rows):
     verify("Removed in broad group", sorted(historical - broad), ["29", "32", "34", "35", "38", "42"])
 
 
+def check_versions(rows):
+    """Check the transcribed name crosswalk without downloading either list."""
+    web = [r for r in rows if r["web_row"]]
+    verify("Citation keys", len({r["citation_key"] for r in rows if r["citation_key"]}), 46)
+    verify("Archived row numbers complete", sorted(r["web_row"] for r in web) ==
+           [f"{i:02d}" for i in range(1, 45)], True)
+    verify("Survey table only", [r["id"] for r in rows if not r["web_row"]], ["20", "21"])
+    verify("Web and survey groups differ", [(r["id"], r["web_row"], r["web_group"], r["group"])
+           for r in web if r["web_group"] != r["group"]],
+           [("18", "42", "With", "Without"), ("22", "38", "With", "Without"),
+            ("24", "39", "With", "Without")])
+    aliases = {"Geo. Forcing": "Geometry Forcing", "Mem. Forcing": "Memory Forcing",
+               "Context as Mem.": "Context as Memory"}
+
+    def key(name):
+        return "".join(c for c in aliases.get(name, name).lower() if c.isalnum())
+
+    for r in rows:
+        if not r["original_venue"] or (r["web_row"] and
+                (key(r["method"]) != key(r["web_name"]) or r["web_group"] not in {"With", "Without"})):
+            raise ValueError("Check archived metadata for " + r["id"])
+        if not r["web_row"] and (r["web_group"] or r["web_name"]):
+            raise ValueError("Unexpected archived fields for " + r["id"])
+    all_codes = {r["diagnostic"] for r in rows}
+    for label, chosen, expected in [
+        ("Shared names", web, ["Train-Rew"]),
+        ("Omit three hybrids", [r for r in rows if r["id"] not in {"18", "21", "46"}],
+         ["Hyb. Patch", "Train-Rew"]),
+    ]:
+        verify(label + " (lost primary rows)", sorted(all_codes - {r["diagnostic"] for r in chosen}),
+               expected)
+
+
 def check_sources(rows):
     for row in rows:
         version = row["version"].replace("/abs/", "/html/")
@@ -74,6 +107,9 @@ def check_sources(rows):
     print("Design and outcome links refer to the same version for all 46 records.")
     for title, selected, expected in [
         ("Full set", rows, (46, 13, 5, 1, 3)),
+        ("Shared 44 names", [r for r in rows if r["web_row"]], (44, 13, 5, 1, 3)),
+        ("Without 18, 21 and 46", [r for r in rows if r["id"] not in {"18", "21", "46"}],
+         (43, 11, 4, 1, 2)),
         ("Without 26 and 27", [r for r in rows if r["id"] not in {"26", "27"}], (44, 11, 5, 1, 3)),
         ("Without 43", [r for r in rows if r["id"] != "43"], (45, 12, 5, 0, 3)),
         ("Original tiers 1 and 2", [r for r in rows if r["tier"] != "3"], (35, 6, 2, 1, 0)),
@@ -128,6 +164,7 @@ def check():
                sum(r["task"] == "Event" and r["C"] == "Y" for r in data), 1)
     print("Sensitivity to the chosen outcome and definition of a read")
     test_choices(rows)
+    check_versions(rows)
     check_sources(rows)
     print("Sensitivity to the price of failed pose recovery")
     penalty_sensitivity()

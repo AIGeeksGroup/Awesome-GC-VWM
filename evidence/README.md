@@ -18,13 +18,29 @@ Find VMem (28) in [records.csv](records.csv). Column C asks whether the configur
 python3 check.py
 ```
 
+## Which list is being counted?
+
+The 46-row survey inventory defines the IDs. The [archived web comparison](https://github.com/AIGeeksGroup/Awesome-GC-VWM/blob/928260ca1045871b1538906d7d4acf6b4dd91077/README.md#comprehensive-method-comparison) is a different table. This comparison uses its 44 data rows, excluding other sections of the page. The match uses method names, allowing for abbreviated names, capitalization and punctuation. It makes no assumption about whether links or publication labels in the old list were correct.
+
+| Survey ID | Method | Archived row | Archived group | Survey group |
+|---|---|---:|---|---|
+| 18 | UCM | 42 | With | Without |
+| 20 | Causal Forcing | — | — | Without |
+| 21 | World-R1 | — | — | Without |
+| 22 | RELIC | 38 | With | Without |
+| 24 | Infinite-World | 39 | With | Without |
+
+In [records.csv](records.csv), `citation_key` and `original_venue` refer to the survey inventory. The three fields `web_row`, `web_name` and `web_group` refer only to the archived comparison. They are blank for IDs 20 and 21. Of the 44 common names, 41 retain the same historical grouping. Neither group column is an independent rating. The operational code C is a separate interpretation of a specific configuration.
+
+Restricting the current coding to the 44 shared names leaves 13 retained 3D reads. Among those 13, five selected outcomes measure return fidelity and one tests a hidden event. The reward-alignment row loses its only primary example (21). This comparison changes membership only and keeps the survey grouping and all current codes fixed.
+
 ## How to check a decision
 
 Each row of [records.csv](records.csv) has two separate source links. Follow `design_source` to the mechanism, then check `rationale` against the code C. Follow `test_source` to the table for the selected A5 observation. Read the variant, protocol, metric, direction and value together. The two links use the same paper version. A test can cover only one part of a method. For UCM the implementation links below provide additional evidence of persistence.
 
 For example, [Geometry Forcing, §4.3](https://arxiv.org/html/2507.07982v2#S4.SS3) predicts geometry but leaves reuse of that prediction as memory to future work. [Memory Forcing, §3.4](https://arxiv.org/html/2510.03198v1#S3.SS4) uses points to retrieve earlier observations. Both are listed under training. Only the second operation uses a retained 3D index.
 
-The original search survives in aggregate form. The original per-candidate decisions, paired labels before adjudication and exact search logs are unavailable. The evidence here documents final interpretations. It cannot establish completeness, agreement or the reasons for earlier disagreements.
+The historical search is documented in aggregate only. Exact search and screening logs, screening scripts, itemized exclusions, individual ratings before adjudication and records of disagreements are unavailable. Final labels do not give the joint counts needed to estimate agreement. No original disagreement count, disputed example or explanation can be substantiated here. The script checks final records, not how the search or coding was conducted.
 
 ## How to read the codes
 
@@ -76,7 +92,9 @@ At p = 2, CameraCtrl has the lower error by about 0.035. At p = 4.3, ViCoDR has 
 
 Keep every remaining code and test fixed. Removing ViewCrafter (26) and GEN3C (27) together leaves 11 retained reads among 44 entries. Their selected view scores do not isolate the incremental update. The five return-fidelity outcomes and the one event outcome in Y remain. Omitting only LiveWorld (43) leaves 12 retained reads among 45 entries and no selected event outcome. Excluding the original Tier 3 leaves six reads among 35 entries, all from the historical With group.
 
-These calculations describe dependence on the selected entries. They do not measure inter-rater reliability. The script checks the links for consistent paper identifiers offline. Reading each source is still necessary to judge the interpretation.
+A further check omits three hybrid designs together. UCM (18) combines camera overlap with retained depth, World-R1 (21) uses geometry during training and MosaicMem (46) combines spatial indexing with patch features. Omitting them leaves 11 retained reads in 43 records, two in the historical Without group. Among the 11, four selected outcomes measure return fidelity and one tests an event. The Train-Rew and Hyb. Patch rows lose their only primary examples. These designs were chosen for their mixed mechanisms. Their selection implies nothing about earlier coding decisions.
+
+These post hoc calculations describe dependence on the selected entries. They do not measure inter-rater reliability. The script checks the links for consistent paper identifiers offline. Reading each source is still necessary to judge the interpretation.
 
 ## Costs and coverage
 

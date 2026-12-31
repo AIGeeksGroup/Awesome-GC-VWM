@@ -30,7 +30,9 @@ What happens when a camera turns away from a moving object and then comes back? 
 
 - The [design matrix](evidence/records.csv) covers 46 methods and components, with separate links to the mechanism and the selected result, the reason for the read code, and the reported metric and setting.
 - The [systems inventory](evidence/systems.csv) records a time or rate for 34 of 46 entries, identifies the operation timed and separates device recommendations from measured memory. Seven [external measurements](evidence/external_costs.csv) identify the reporting teams and test settings.
-- The [April reading list](https://github.com/AIGeeksGroup/Awesome-GC-VWM/blob/928260ca1045871b1538906d7d4acf6b4dd91077/README.md) preserves the earlier taxonomy, illustrations and 44-entry comparison. Use the current tables for identifiers and links.
+- The [archived comparison table](https://github.com/AIGeeksGroup/Awesome-GC-VWM/blob/928260ca1045871b1538906d7d4acf6b4dd91077/README.md) contains 44 names. The survey inventory includes those 44 and two more, Causal Forcing and World-R1. Three group labels also differ. The [version comparison](evidence/README.md#which-list-is-being-counted) gives the row mapping and a calculation restricted to the shared names.
+
+The counts below describe the 46 retained records. The historical search survives only in aggregate form. The original search and screening scripts, individual decisions and paired ratings are unavailable here. The released script checks the current records and sensitivity calculations. It cannot establish screening completeness or agreement.
 
 ## Methods
 
