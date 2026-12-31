@@ -45,7 +45,7 @@ Restricting the current coding to the 44 shared names leaves 13 retained 3D read
 
 ## How to check a decision
 
-The 46 entries and their historical categories come from the original survey. We used OpenAI Codex (GPT-6) to help extract evidence and draft the revised labels and reasons. After the matrix was fixed, two further runs of the same model on the same sources prompted a post hoc sensitivity analysis of entries 26 and 27. Neither run changed the matrix or contributed to screening. The two runs provide no independent validation. We preserve the [instructions and exploratory outputs](recoding.md) as a record of AI use. The counting script does not read those files.
+The 46 entries and their historical categories come from the original survey. We used OpenAI Codex (GPT-6) to help extract evidence and draft the revised labels and reasons. Two further runs of the same model explored column C after the matrix was fixed. They did not affect screening or the labels. The [record of AI use](recoding.md) preserves their instructions, outputs and the exploratory calculation they prompted. The design counts use the matrix alone.
 
 Each row of [records.csv](records.csv) has two separate source links. Follow `design_source` to the mechanism, then check `rationale` against the code C. Follow `test_source` to the table for the selected A5 observation. Read the variant, protocol, metric, direction and value together. The two links use the same paper version. A test can cover only one part of a method. For UCM the implementation links below provide additional evidence of persistence.
 
@@ -59,7 +59,7 @@ For example, [Geometry Forcing, §4.3](https://arxiv.org/html/2507.07982v2#S4.SS
 | Why was a method assigned a code? | The rationale and linked sources give the basis for the current interpretation. | A final label does not show how individual assessors arrived at it. |
 | Which findings depend on a particular definition or example? | Run [check.py](check.py) on the four survey CSV files to reproduce the counts under the stated alternatives. | These calculations cannot identify missed studies or establish how reliably other readers would code the same papers. |
 
-**Correction.** The available files and repository history preserve the screening totals and the 46 final entries. We found no paired decisions before reconciliation, joint counts or disagreement log. We withdraw the earlier account of independent screening and coding by two authors and joint resolution of differences, along with both estimates of Cohen’s κ, the five-axis macro F1 and the count, examples and explanation of disagreements. We also correct the earlier statement that the original decision matrix, rationales, logs, scripts, versioned bibliography, overlap matrix and frozen snapshots were public. The current files document the retained entries. We cannot verify the 78 full-text exclusions individually or estimate human agreement. No new screening was conducted.
+**Screening records.** The original tables preserve the screening totals and final classifications. We could not locate the paired decisions, joint counts or disagreement log in the submission files or the repository history. We have removed the account of independent screening and coding by two authors followed by joint resolution, both estimates of Cohen’s κ, the five-axis macro F1 and the disagreement analysis. We also correct the earlier statement that the original decision matrix, rationales, logs, scripts, versioned bibliography, overlap matrix and frozen snapshots were public. We retained the existing 46 entries without repeating the screening. These records cannot establish agreement between assessors or verify the 78 full-text exclusions individually.
 
 
 ## How to read the codes
@@ -79,19 +79,25 @@ For UCM (18), the [history loop](https://github.com/HumanAIGC/UCM/blob/8fb7a2690
 
 Choose the procedure first. Trace what is stored and which later step reads it. The selected outcome (A5) may come from another mode of the same system. It does not determine the design label (C). **13 of 46 designs** have a retained 3D read in the configuration listed. This is a count of designs. We did not inspect execution traces for the 46 tests.
 
-- [ViewCrafter (26), §III-D](https://arxiv.org/html/2409.02048v1#S3.SS4) back-projects generated views and uses the enlarged cloud on the next camera move. [The hard-view result](https://arxiv.org/html/2409.02048v1#S3.T1) does not specify whether that later step ran.
-- [GEN3C (27), Appendix A.1](https://arxiv.org/html/2503.03751v1#A1.SS1) updates the cache with points from one chunk for use in the next. [The single-image result](https://arxiv.org/html/2503.03751v1#S5.T1) does not establish that generation crossed a chunk boundary.
+The three view-synthesis outcomes in Y illustrate how to read the two columns together.
 
-Both iterative procedures require a later read. The two Y labels therefore describe the designs. To see how much the classification of these cases matters, we set aside their contributions one at a time and together, keeping all 46 entries and their selected outcomes.
+| Design and source | What the selected test tells us |
+|---|---|
+| [ViewCrafter (26), §III-D](https://arxiv.org/html/2409.02048v1#S3.SS4) projects generated views into a cloud for use on the next move. | The [hard-view LPIPS](https://arxiv.org/html/2409.02048v1#S3.T1) measures image fidelity. It leaves the use of the enlarged cloud on a later move unspecified. |
+| [GEN3C (27), Appendix A.1](https://arxiv.org/html/2503.03751v1#A1.SS1) renders the updated 3D cache for the next chunk. | The [single-image PSNR](https://arxiv.org/html/2503.03751v1#S5.T1) does not establish that generation crossed a chunk boundary. |
+| [WorldStereo (45), §§3.2–3.3](https://arxiv.org/html/2603.02049v1#S3.SS2) uses a global map and stereo references. | The [memory ablation](https://arxiv.org/html/2603.02049v1#A2.T5) compares a global map alone with the full design. Adding stereo raises PSNR from 17.45 to 18.40 dB while rotation error rises from 0.699 to 0.748. |
 
-| Y assignments set aside | Entries | Designs counted in Y | View in Y | Return in Y | Event in Y |
-|---|---:|---:|---:|---:|---:|
-| None (Table 6) | 46 | 13 | 3 | 5 | 1 |
-| 26 | 46 | 12 | 2 | 5 | 1 |
-| 27 | 46 | 12 | 2 | 5 | 1 |
-| 26 and 27 | 46 | 11 | 1 | 5 | 1 |
+The table below uses the original tiers for all 46 entries. Each Y design contributes one selected outcome. The last row pools the first two tiers for the survey’s sensitivity analysis.
 
-The two entries both measure novel-view synthesis. Setting their labels aside leaves 11 other designs in Y. Return still covers IDs 18, 25, 28, 30 and 31. Event still covers ID 43. The shares change because the size of Y changes. Neither tally establishes which steps ran in a benchmark. Deleting both entries also changes the denominator to 44.
+| Historical sample | Entries | Y | Return | View | Memory | Quality | Event |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Full inventory | 46 | 13 | 5 | 3 | 2 | 2 | 1 |
+| Tier 1 | 27 | 4 | 2 | 2 | 0 | 0 | 0 |
+| Tier 2 | 8 | 2 | 0 | 0 | 0 | 1 | 1 |
+| Tier 3 | 11 | 7 | 3 | 1 | 2 | 1 | 0 |
+| Tiers 1–2 | 35 | 6 | 2 | 2 | 0 | 1 | 1 |
+
+Three of the five return outcomes in Y occur in the historical Tier 3. The selected event outcome comes from LiveWorld in Tier 2. Later publication changes do not alter these historical groups.
 
 Run `python3 check.py --design-only` in this directory using [records.csv](records.csv) alone. The full command `python3 check.py` checks all four survey CSV files offline.
 
@@ -131,9 +137,9 @@ At p = 2, CameraCtrl has the lower error by about 0.035. At p = 4.3, ViCoDR has 
 
 ## How much depends on a single case?
 
-Keep every remaining code and test fixed. Removing ViewCrafter (26) and GEN3C (27) together leaves 11 retained reads among 44 entries. Their selected view scores do not isolate the incremental update. The five return-fidelity outcomes and the one event outcome in Y remain. Omitting only LiveWorld (43) leaves 12 retained reads among 45 entries and no selected event outcome. Excluding the original Tier 3 leaves six reads among 35 entries, all from the historical With group.
+The original tier filter retains six Y designs among 35 entries, all in the historical With group. Restricting membership to the 44 names in the archived web table retains all 13. See the breakdown [by tier](README.md#which-designs-count) and the [name crosswalk](README.md#which-list-is-being-counted).
 
-A further check omits three hybrid designs together. Each combines geometry with another operation. The table separates what is used at inference from what the selected test measures.
+The following three examples illustrate how a single historical label can hide a second mechanism. The table separates what is used at inference from what the selected test measures.
 
 | ID | Method and design source | Why this read code? | Selected observation and source |
 |---|---|---|---|

@@ -118,8 +118,9 @@ def check_sources(rows):
         ("Shared 44 names", [r for r in rows if r["web_row"]], (44, 13, 5, 1, 3)),
         ("Without 18, 21 and 46", [r for r in rows if r["id"] not in {"18", "21", "46"}],
          (43, 11, 4, 1, 2)),
-        ("Without 26 and 27", [r for r in rows if r["id"] not in {"26", "27"}], (44, 11, 5, 1, 3)),
-        ("Without 43", [r for r in rows if r["id"] != "43"], (45, 12, 5, 0, 3)),
+        ("Original tier 1", [r for r in rows if r["tier"] == "1"], (27, 4, 2, 0, 0)),
+        ("Original tier 2", [r for r in rows if r["tier"] == "2"], (8, 2, 0, 1, 0)),
+        ("Original tier 3", [r for r in rows if r["tier"] == "3"], (11, 7, 3, 0, 3)),
         ("Original tiers 1 and 2", [r for r in rows if r["tier"] != "3"], (35, 6, 2, 1, 0)),
     ]:
         y = [r for r in selected if r["C"] == "Y"]
@@ -129,7 +130,7 @@ def check_sources(rows):
 
 
 def design_counts(rows):
-    """Keep all IDs and outcomes fixed. Vary only the two Y contributions."""
+    """Count the selected outcomes of all Y designs by historical tier."""
     if [r["id"] for r in rows] != [f"{i:02d}" for i in range(1, 47)]:
         raise ValueError("Expected the 46 ordered inventory IDs")
     selected = {r["id"]: r["task"] for r in rows if r["C"] == "Y"}
@@ -140,15 +141,18 @@ def design_counts(rows):
     verify("Return IDs", sorted(i for i, task in selected.items() if task == "Return"),
            ["18", "25", "28", "30", "31"])
     verify("Event IDs", sorted(i for i, task in selected.items() if task == "Event"), ["43"])
-    print("Entries, designs counted in Y, View in Y, Return in Y, Event in Y")
-    for withheld, expected in [
-        ((), (46, 13, 3, 5, 1)), (("26",), (46, 12, 2, 5, 1)),
-        (("27",), (46, 12, 2, 5, 1)), (("26", "27"), (46, 11, 1, 5, 1)),
+    fields = ("Return", "View", "Memory", "Quality", "Event")
+    print("ReadCounts: entries, Y, " + ", ".join(fields))
+    for label, tiers, expected in [
+        ("All tiers", "123", (46, 13, 5, 3, 2, 2, 1)),
+        ("Tier 1", "1", (27, 4, 2, 2, 0, 0, 0)),
+        ("Tier 2", "2", (8, 2, 0, 0, 0, 1, 1)),
+        ("Tier 3", "3", (11, 7, 3, 1, 2, 1, 0)),
+        ("Tiers 1 and 2", "12", (35, 6, 2, 2, 0, 1, 1)),
     ]:
-        tasks = Counter(t for i, t in selected.items() if i not in withheld)
-        label = "Withhold Y at " + " and ".join(withheld) if withheld else "Table 6"
-        verify(label, (len(rows), sum(tasks.values()), tasks["View"], tasks["Return"],
-                       tasks["Event"]), expected)
+        subset = [r for r in rows if r["tier"] in set(tiers)]
+        tasks = Counter(r["task"] for r in subset if r["C"] == "Y")
+        verify(label, (len(subset), sum(tasks.values()), *(tasks[k] for k in fields)), expected)
 
 
 def liveworld_contrast(rows):
@@ -240,7 +244,7 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--design-only", action="store_true",
-                        help="Use only records.csv to reproduce the design count and two-case analysis.")
+                        help="Use only records.csv to reproduce the design counts by task and original tier.")
     if parser.parse_args().design_only:
         design_counts(read("records.csv"))
     else:

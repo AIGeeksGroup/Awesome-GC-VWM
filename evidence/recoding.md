@@ -2,7 +2,11 @@
 
 On 31 December 2026 two further sessions of OpenAI Codex (GPT-6) explored how the same evidence could lead to different readings of column C. The same model had helped extract source evidence and draft labels and reasons. Shared inputs and model errors preclude independent validation. Neither session screened papers, changed the matrix or measured agreement between people.
 
-The prompt specified the iterative procedures for ViewCrafter and GEN3C. Both sessions nevertheless relied on gaps in the selected tests to classify reuse as optional. This prompted the [post hoc sensitivity calculation](README.md#which-designs-count) on the existing matrix. The calculation reads only records.csv. The archived labels are excluded from the analysis.
+## Why these two cases came up
+
+At least one primary label differed from the matrix for four entries (21, 26, 27 and 33). Only 26 and 27 changed membership in Y. For both, the two runs treated a gap in the selected test as grounds for calling a required step in the iterative design optional. The main matrix classifies the specified design. The table below gives all four cases.
+
+During drafting we explored the effect of setting aside just those two Y labels. With all 46 entries retained, 11 of the 13 Y designs remained. Both tests measure view synthesis, so the return and event totals were unchanged by construction. This was a post hoc illustration based on the primary labels only. It gives no information about whether a read ran in the other experiments. We excluded it from the survey findings. The [published design counts](README.md#which-designs-count) instead cover all 13 designs and the original evidence tiers.
 
 ## Materials
 
