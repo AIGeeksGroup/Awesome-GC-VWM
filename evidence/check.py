@@ -120,6 +120,39 @@ def check_sources(rows):
                 sum(r["task"] == "Event" for r in y), sum(r["group"] == "Without" for r in y)), expected)
 
 
+def recoding_check(rows):
+    """Recount the saved machine readings. This does not generate new ratings."""
+    check_rows = read("recoding.csv")
+    if [(a["id"], a["method"], a["matrix_C"]) for a in check_rows] != [
+        (a["id"], a["method"], a["C"]) for a in rows
+    ]:
+        raise ValueError("Check the join to the frozen design matrix")
+    print("Two same-model readings of the design sources, with outcomes held fixed")
+    matrix_y = {r["id"] for r in rows if r["C"] == "Y"}
+    tasks = {r["id"]: r["task"] for r in rows}
+    for k, expected in [("A", (11, 8, 2, 25, 0)), ("B", (11, 7, 3, 25, 0))]:
+        if sorted(int(r["position_" + k]) for r in check_rows) != list(range(1,47)):
+            raise ValueError("Invalid presentation order in " + k)
+        for r in check_rows:
+            if r["alternative_" + k] not in ("-", "Y", "P", "V", "N", "U"):
+                raise ValueError("Invalid alternative at " + r["id"])
+            if not r["source_" + k].startswith("https://") or not r["reason_" + k]:
+                raise ValueError("Missing evidence at " + r["id"])
+        counts = Counter(r["code_" + k] for r in check_rows)
+        verify(k + " (Y, P, V, N, U)", tuple(counts[v] for v in "YPVNU"), expected)
+        y = {r["id"] for r in check_rows if r["code_" + k] == "Y"}
+        verify(k + " IDs no longer Y", sorted(matrix_y - y), ["26", "27"])
+        verify(k + " new Y IDs", sorted(y - matrix_y), [])
+        verify(k + " (denominator, Y, Return in Y, Event in Y)",
+               (len(rows), len(y), sum(tasks[i] == "Return" for i in y),
+                sum(tasks[i] == "Event" for i in y)), (46, 11, 5, 1))
+    verify("Different primary codes in A and B",
+           [r["id"] for r in check_rows if r["code_A"] != r["code_B"]], ["21", "33"])
+    verify("Different primary codes across matrix, A or B",
+           [r["id"] for r in check_rows if len({r["code_A"], r["code_B"], r["matrix_C"]}) > 1],
+           ["21", "26", "27", "33"])
+
+
 def liveworld_contrast(rows):
     """Duan et al., arXiv:2603.07145v2, Table 3, same pose, second return."""
     record = next(r for r in rows if r["id"] == "43")
@@ -183,6 +216,7 @@ def check():
     check_versions(rows)
     check_sources(rows)
     print("Sensitivity to the price of failed pose recovery")
+    recoding_check(rows)
     liveworld_contrast(rows)
     penalty_sensitivity()
     print("Systems evidence")

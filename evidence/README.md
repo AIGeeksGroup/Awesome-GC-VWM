@@ -21,6 +21,8 @@ ID 43 in [records.csv](records.csv) uses the event score. The two measures above
 | [systems.csv](systems.csv) | One record per ID | Read each timing with its operation, hardware, units and caveats. |
 | [external_costs.csv](external_costs.csv) | Seven external runs or adaptations | Check measurements from a different team. B denotes a baseline and R an adaptation or reimplementation. |
 | [context.csv](context.csv) | Seven further studies | The last column gives proposed tests. These examples are outside the fixed counts. |
+| [recoding.csv](recoding.csv) | Two new machine readings for each ID | Compare the primary labels, alternatives, evidence links, reading order and input digests. |
+| [recoding.md](recoding.md) | Scope, method and instructions | See the selected configurations and [optional input preparation script](prepare_inputs.py). |
 | [check.py](check.py) | Python 3.8 or later | Reproduce the counts, changes of outcome and failure-penalty calculation. No downloads or third-party packages are required. |
 
 ```sh
@@ -54,10 +56,12 @@ For example, [Geometry Forcing, §4.3](https://arxiv.org/html/2507.07982v2#S4.SS
 | Question | Available evidence | Limit |
 |---|---|---|
 | Which records enter the comparison? | Each of the 46 records has a citation key and historical classification. The web columns identify entries from an earlier list. | The lists document membership. Neither contains the original search log, screening scripts or individual exclusions. |
-| Why was a method assigned a code? | The rationale and linked sources give the basis for the current interpretation. | The final labels do not preserve the two assessors’ decisions before adjudication or the joint counts needed to estimate agreement. |
-| Which findings depend on a particular definition or example? | Run [check.py](check.py) on the four CSV files to reproduce the counts under the stated alternatives. | These calculations cannot identify missed studies or establish how reliably other readers would code the same papers. |
+| Why was a method assigned a code? | The rationale and linked sources give the basis for the current interpretation. | A final label does not show how individual assessors arrived at it. |
+| Which findings depend on a particular definition or example? | Run [check.py](check.py) on the five CSV files to reproduce the counts under the stated alternatives. | These calculations cannot identify missed studies or establish how reliably other readers would code the same papers. |
 
-The earlier description attributed agreement to independent assessments by two authors. The available files and public history preserve final labels and totals, but no paired decisions, joint counts or disagreement log. They do not establish how the figures were calculated or why these records are unavailable. We withdraw both agreement estimates, the five-axis label overlap score and the count, examples and explanation of disagreements. We also correct the earlier availability statement. The original logs, screening scripts, individual decisions, survey overlap matrix and frozen snapshots were not found in the public history examined. The revised classifications have no independent agreement estimate.
+**Correction.** The available files and repository history preserve the screening totals and the 46 final entries. We found no paired decisions before reconciliation, joint counts or disagreement log. We withdraw the earlier account of independent screening and coding by two authors and joint resolution of differences, along with both agreement estimates, five-axis label overlap and the count, examples and explanation of disagreements. We also correct the earlier statement that the original decision matrix, rationales, logs, scripts, versioned bibliography, overlap matrix and frozen snapshots were public. The current files document the retained entries. They cannot recover the original calculations or explain why those records are unavailable.
+
+**New check.** Two sessions of the same AI model read the source material for column C without seeing the matrix labels. Both marked 11 of 46 as Y. The design matrix includes two further iterative configurations whose selected tests do not establish a later read of the updated cloud. The same five return outcomes and one event outcome remain in all three Y sets. [Inspect the protocol and four differences](recoding.md). This comparison concerns one field in the retained inventory. It gives no estimate of human agreement.
 
 ## How to read the codes
 
@@ -65,10 +69,10 @@ A1 describes geometry, A2 the control input and granularity, A3 retention, A4 dy
 
 | C | Read used by the specified configuration |
 |---|---|
-| Y | Reads retained registered geometry or a spatial index across steps. A pose query returning registered depth qualifies. |
+| Y | The specified design reads retained registered geometry or a spatial index across steps. A pose query returning registered depth qualifies. |
 | N | No such read in this configuration |
 | P | A proxy for a specific scene supplies a path or clip. That use does not require an ongoing map update. |
-| V | The source describes progressive reuse as an option. The selected outcome does not establish its use. |
+| V | Progressive reuse is an option without a demonstrated iterative run in the chosen setting. |
 
 For UCM (18), the [history loop](https://github.com/HumanAIGC/UCM/blob/8fb7a26905baccb608f5e2599c516d61adf9176f/ucm/pipeline.py#L583-L642) retains and retrieves depth and the [projection](https://github.com/HumanAIGC/UCM/blob/8fb7a26905baccb608f5e2599c516d61adf9176f/ucm/pipeline.py#L356-L367) uses the stored geometry. This qualifies even though camera overlap selects the frames.
 
