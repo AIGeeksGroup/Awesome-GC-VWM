@@ -28,62 +28,62 @@ A curated and continuously updated list of papers, datasets, and benchmarks for 
 
 What happens when a camera turns away from a moving object and then comes back? An earlier image can be an excellent reference for the wall and a poor reference for the object. We separate the state a method reads from the evidence its evaluation provides.
 
-- The [design matrix](evidence/records.csv) covers 46 methods and components, with a version link and one selected test per entry.
+- The [design matrix](evidence/records.csv) covers 46 methods and components, with separate links to the mechanism and the selected result, the reason for the read code, and the reported metric and setting.
 - The [systems inventory](evidence/systems.csv) records a time or rate for 34 of 46 entries, identifies the operation timed and separates device recommendations from measured memory. Seven [external measurements](evidence/external_costs.csv) identify the reporting teams and test settings.
 - The [April reading list](https://github.com/AIGeeksGroup/Awesome-GC-VWM/blob/928260ca1045871b1538906d7d4acf6b4dd91077/README.md) preserves the earlier taxonomy, illustrations and 44-entry comparison. Use the current tables for identifiers and links.
 
 ## Methods
 
-Membership is fixed at April 2026. Links identify the technical versions used. C describes a retained spatial read (Y), no such read in the specified configuration (N), a setup or clip proxy (P) or optional reuse (V). [Coding notes](evidence/README.md) explain the distinction. The test is one observation selected for each method.
+Membership is fixed at April 2026. Links identify the technical versions used. C describes a retained spatial read (Y), no such read in the specified configuration (N), a setup or clip proxy (P) or optional reuse (V). [Coding notes](evidence/README.md) explain the distinction. Click a C code to inspect the mechanism and the last column to inspect a selected evaluation. The two may concern different modes of the same method. For UCM (18), the coding notes also link to the implementation.
 
 | ID | Method | C | Test | What the source measures |
 |---|---|:---:|---|---|
-| 01 | [MotionCtrl](https://arxiv.org/abs/2312.03641v2) | N | Pose | Complex-path CamMC |
-| 02 | [DynamiCrafter](https://arxiv.org/abs/2310.12190v2) | N | Quality | UCF-101 FVD |
-| 03 | [GenWarp](https://arxiv.org/abs/2405.17251v2) | N | View | RE10K long-range PSNR |
-| 04 | [CameraCtrl](https://arxiv.org/abs/2404.02101v2) | N | Pose | RE10K T2V RotErr |
-| 05 | [CamI2V](https://arxiv.org/abs/2410.15957v3) | N | Pose | RE10K I2V CamMC |
-| 06 | [CameraCtrl II](https://arxiv.org/abs/2503.10592v1) | N | Pose | Mixed I2V TransErr |
-| 07 | [SEVA](https://arxiv.org/abs/2503.14489v2) | N | View | RE10K V-split PSNR |
-| 08 | [RealCam-I2V](https://arxiv.org/abs/2502.10059v2) | P | Pose | RE10K metric CamMC |
-| 09 | [EPiC](https://arxiv.org/abs/2505.21876v2) | P | Pose | RE10K I2V CamMC |
-| 10 | [Geometry Forcing](https://arxiv.org/abs/2507.07982v2) | N | Return | RE10K loop RVE |
-| 11 | [Memory Forcing](https://arxiv.org/abs/2510.03198v1) | Y | Memory | Minecraft memory LPIPS |
-| 12 | [DaS](https://arxiv.org/abs/2501.03847v2) | P | Pose | RE10K small-motion RotErr |
-| 13 | [Context as Memory](https://arxiv.org/abs/2506.03141v2) | N | Return | UE5 return LPIPS |
-| 14 | [PanoWan](https://arxiv.org/abs/2505.22016v2) | N | Geometry | Longitude seam error |
-| 15 | [CamCloneMaster](https://arxiv.org/abs/2506.03140v2) | N | Pose | RE10K/Koala CamMC |
-| 16 | [ViewRope](https://arxiv.org/abs/2602.07854v3) | N | Return | ViewBench 30 deg LCE |
-| 17 | [UCPE](https://arxiv.org/abs/2512.07237v2) | N | Pose | RE10K zero-shot RotErr |
-| 18 | [UCM](https://arxiv.org/abs/2602.22960v2) | Y | Return | Cycle LPIPS |
-| 19 | [LIVE](https://arxiv.org/abs/2602.03747v1) | N | Quality | RE10K 0-200f LPIPS |
-| 20 | [Causal Forcing](https://arxiv.org/abs/2602.02214v6) | N | Quality | VBench aggregate |
-| 21 | [World-R1](https://arxiv.org/abs/2604.24764v4) | N | Geometry | 3DGS fit PSNR |
-| 22 | [RELIC](https://arxiv.org/abs/2512.04040v1) | N | Pose | Action RPE translation |
-| 23 | [WorldPack](https://arxiv.org/abs/2512.02473v3) | N | Return | LoopNav ABCA-50 LPIPS |
-| 24 | [Infinite-World](https://arxiv.org/abs/2602.02393v2) | N | Memory | Human memory rank |
-| 25 | [AnchorWeave](https://arxiv.org/abs/2602.14941v1) | Y | Return | Partial revisit PSNR |
-| 26 | [ViewCrafter](https://arxiv.org/abs/2409.02048v1) | Y | View | RE10K hard-view LPIPS |
-| 27 | [GEN3C](https://arxiv.org/abs/2503.03751v1) | Y | View | RE10K single-image PSNR |
-| 28 | [VMem](https://arxiv.org/abs/2506.18903v3) | Y | Return | Tanks cycle LPIPS |
-| 29 | [WorldMem](https://arxiv.org/abs/2504.12369v3) | N | Memory | Minecraft 600+100 LPIPS |
-| 30 | [EvoWorld](https://arxiv.org/abs/2510.01183v1) | Y | Return | Unity loop LMSE |
-| 31 | [Spatia](https://arxiv.org/abs/2512.15716v1) | Y | Return | WorldScore loop LPIPS-C |
-| 32 | [WorldReel](https://arxiv.org/abs/2512.07821v1) | N | Quality | SpatialVid FVD |
-| 33 | [WVD](https://arxiv.org/abs/2412.01821v1) | V | Geometry | Single-image 3D KPM |
-| 34 | [Geo4D](https://arxiv.org/abs/2504.07961v2) | N | Geometry | Sintel depth AbsRel |
-| 35 | [UniFuture](https://arxiv.org/abs/2503.13587v2) | N | Quality | nuScenes FVD |
-| 36 | [TrajectoryCrafter](https://arxiv.org/abs/2503.05638v1) | P | View | iPhone novel-view LPIPS |
-| 37 | [DeepVerse](https://arxiv.org/abs/2506.01103v1) | Y | Quality | 120f VBench background |
-| 38 | [Aether](https://arxiv.org/abs/2503.18945v3) | N | Quality | Action VBench background |
-| 39 | [VerseCrafter](https://arxiv.org/abs/2601.05138v2) | P | Motion | VerseControl4D ObjMC |
-| 40 | [NeoVerse](https://arxiv.org/abs/2601.00393v2) | P | Quality | Novel-view VBench background |
-| 41 | [ReCapture](https://arxiv.org/abs/2411.05003v1) | P | View | Kubric-4D PSNR |
-| 42 | [ReCamMaster](https://arxiv.org/abs/2503.11647v2) | N | Pose | WebVid camera RotErr |
-| 43 | [LiveWorld](https://arxiv.org/abs/2603.07145v2) | Y | Event | LiveBench return 2 VQA-Acc |
-| 44 | [PERSIST](https://arxiv.org/abs/2603.03482v2) | Y | Quality | Luanti 600f FVD |
-| 45 | [WorldStereo](https://arxiv.org/abs/2603.02049v1) | Y | View | Dual-memory PSNR |
-| 46 | [MosaicMem](https://arxiv.org/abs/2603.17117v1) | Y | Memory | Matching-region LPIPS |
+| 01 | [MotionCtrl](https://arxiv.org/abs/2312.03641v2) | [N](https://arxiv.org/html/2312.03641v2#S3.SS2.SSS1) | Pose | [Complex-path CamMC](https://arxiv.org/html/2312.03641v2#S4.T1) |
+| 02 | [DynamiCrafter](https://arxiv.org/abs/2310.12190v2) | [N](https://arxiv.org/html/2310.12190v2#S3.SS2) | Quality | [UCF-101 FVD](https://arxiv.org/html/2310.12190v2#S4.T1) |
+| 03 | [GenWarp](https://arxiv.org/abs/2405.17251v2) | [N](https://arxiv.org/html/2405.17251v2#S3.SS2.SSS0.Px2) | View | [RE10K long-range PSNR](https://arxiv.org/html/2405.17251v2#S4.T1) |
+| 04 | [CameraCtrl](https://arxiv.org/abs/2404.02101v2) | [N](https://arxiv.org/html/2404.02101v2#S3.SS3) | Pose | [RE10K T2V RotErr](https://arxiv.org/html/2404.02101v2#S4.T1) |
+| 05 | [CamI2V](https://arxiv.org/abs/2410.15957v3) | [N](https://arxiv.org/html/2410.15957v3#S3.SS3) | Pose | [RE10K I2V CamMC](https://arxiv.org/html/2410.15957v3#S5.T1) |
+| 06 | [CameraCtrl II](https://arxiv.org/abs/2503.10592v1) | [N](https://arxiv.org/html/2503.10592v1#S3.SS4) | Pose | [Mixed I2V TransErr](https://arxiv.org/html/2503.10592v1#S4.T2) |
+| 07 | [SEVA](https://arxiv.org/abs/2503.14489v2) | [N](https://arxiv.org/html/2503.14489v2#S3.SS2) | View | [RE10K V-split PSNR](https://arxiv.org/html/2503.14489v2#S4.T5) |
+| 08 | [RealCam-I2V](https://arxiv.org/abs/2502.10059v2) | [P](https://arxiv.org/html/2502.10059v2#S3.SS3) | Pose | [RE10K metric CamMC](https://arxiv.org/html/2502.10059v2#S3.T1) |
+| 09 | [EPiC](https://arxiv.org/abs/2505.21876v2) | [P](https://arxiv.org/html/2505.21876v2#S4.SS3) | Pose | [RE10K I2V CamMC](https://arxiv.org/html/2505.21876v2#S4.T1) |
+| 10 | [Geometry Forcing](https://arxiv.org/abs/2507.07982v2) | [N](https://arxiv.org/html/2507.07982v2#S4.SS3) | Return | [RE10K loop RVE](https://arxiv.org/html/2507.07982v2#S5.T1) |
+| 11 | [Memory Forcing](https://arxiv.org/abs/2510.03198v1) | [Y](https://arxiv.org/html/2510.03198v1#S3.SS4) | Memory | [Minecraft memory LPIPS](https://arxiv.org/html/2510.03198v1#S4.T1) |
+| 12 | [DaS](https://arxiv.org/abs/2501.03847v2) | [P](https://arxiv.org/html/2501.03847v2#S3.SS4.SSS3) | Pose | [RE10K small-motion RotErr](https://arxiv.org/html/2501.03847v2#S4.T1) |
+| 13 | [Context as Memory](https://arxiv.org/abs/2506.03141v2) | [N](https://arxiv.org/html/2506.03141v2#S3.SS3.SSS0.Px4) | Return | [UE5 return LPIPS](https://arxiv.org/html/2506.03141v2#S4.T1) |
+| 14 | [PanoWan](https://arxiv.org/abs/2505.22016v2) | [N](https://arxiv.org/html/2505.22016v2#S4.SS3) | Geometry | [Longitude seam error](https://arxiv.org/html/2505.22016v2#S5.T1) |
+| 15 | [CamCloneMaster](https://arxiv.org/abs/2506.03140v2) | [N](https://arxiv.org/html/2506.03140v2#S3.SS2) | Pose | [RE10K/Koala CamMC](https://arxiv.org/html/2506.03140v2#S4.T1) |
+| 16 | [ViewRope](https://arxiv.org/abs/2602.07854v3) | [N](https://arxiv.org/html/2602.07854v3#S3.SS3.SSS0.Px4) | Return | [ViewBench 30 deg LCE](https://arxiv.org/html/2602.07854v3#S4.T2) |
+| 17 | [UCPE](https://arxiv.org/abs/2512.07237v2) | [N](https://arxiv.org/html/2512.07237v2#S3.SS2) | Pose | [RE10K zero-shot RotErr](https://arxiv.org/html/2512.07237v2#S4.T2) |
+| 18 | [UCM](https://arxiv.org/abs/2602.22960v2) | [Y](https://arxiv.org/html/2602.22960v2#S4.SS1) | Return | [Cycle LPIPS](https://arxiv.org/html/2602.22960v2#S5.T2) |
+| 19 | [LIVE](https://arxiv.org/abs/2602.03747v1) | [N](https://arxiv.org/html/2602.03747v1#S7.SS1.SSS1) | Quality | [RE10K 0-200f LPIPS](https://arxiv.org/html/2602.03747v1#S4.T1) |
+| 20 | [Causal Forcing](https://arxiv.org/abs/2602.02214v6) | [N](https://arxiv.org/html/2602.02214v6#S3.SS3) | Quality | [VBench aggregate](https://arxiv.org/html/2602.02214v6#S3.T1) |
+| 21 | [World-R1](https://arxiv.org/abs/2604.24764v4) | [N](https://arxiv.org/html/2604.24764v4#S4.SS3) | Geometry | [3DGS fit PSNR](https://arxiv.org/html/2604.24764v4#A4.T6) |
+| 22 | [RELIC](https://arxiv.org/abs/2512.04040v1) | [N](https://arxiv.org/html/2512.04040v1#S4.SS3) | Pose | [Action RPE translation](https://arxiv.org/html/2512.04040v1#S5.T2) |
+| 23 | [WorldPack](https://arxiv.org/abs/2512.02473v3) | [N](https://arxiv.org/html/2512.02473v3#S4.SS2) | Return | [LoopNav ABCA-50 LPIPS](https://arxiv.org/html/2512.02473v3#S6.T1) |
+| 24 | [Infinite-World](https://arxiv.org/abs/2602.02393v2) | [N](https://arxiv.org/html/2602.02393v2#S3.SS1) | Memory | [Human memory rank](https://arxiv.org/html/2602.02393v2#S4.T1) |
+| 25 | [AnchorWeave](https://arxiv.org/abs/2602.14941v1) | [Y](https://arxiv.org/html/2602.14941v1#S3.SS3) | Return | [Partial revisit PSNR](https://arxiv.org/html/2602.14941v1#S3.T1) |
+| 26 | [ViewCrafter](https://arxiv.org/abs/2409.02048v1) | [Y](https://arxiv.org/html/2409.02048v1#S3.SS4) | View | [RE10K hard-view LPIPS](https://arxiv.org/html/2409.02048v1#S3.T1) |
+| 27 | [GEN3C](https://arxiv.org/abs/2503.03751v1) | [Y](https://arxiv.org/html/2503.03751v1#S4.SS5) | View | [RE10K single-image PSNR](https://arxiv.org/html/2503.03751v1#S5.T1) |
+| 28 | [VMem](https://arxiv.org/abs/2506.18903v3) | [Y](https://arxiv.org/html/2506.18903v3#S3.SS1) | Return | [Tanks cycle LPIPS](https://arxiv.org/html/2506.18903v3#S3.T3) |
+| 29 | [WorldMem](https://arxiv.org/abs/2504.12369v3) | [N](https://arxiv.org/html/2504.12369v3#S3.SS3) | Memory | [Minecraft 600+100 LPIPS](https://arxiv.org/html/2504.12369v3#S4.T1) |
+| 30 | [EvoWorld](https://arxiv.org/abs/2510.01183v1) | [Y](https://arxiv.org/html/2510.01183v1#S2.SS4) | Return | [Unity loop LMSE](https://arxiv.org/html/2510.01183v1#S3.T2) |
+| 31 | [Spatia](https://arxiv.org/abs/2512.15716v1) | [Y](https://arxiv.org/html/2512.15716v1#S3.SS2) | Return | [WorldScore loop LPIPS-C](https://arxiv.org/html/2512.15716v1#S4.T6) |
+| 32 | [WorldReel](https://arxiv.org/abs/2512.07821v1) | [N](https://arxiv.org/html/2512.07821v1#S3.SS3) | Quality | [SpatialVid FVD](https://arxiv.org/html/2512.07821v1#S3.T1) |
+| 33 | [WVD](https://arxiv.org/abs/2412.01821v1) | [V](https://arxiv.org/html/2412.01821v1#S4.SS3) | Geometry | [Single-image 3D KPM](https://arxiv.org/html/2412.01821v1#S5.T1) |
+| 34 | [Geo4D](https://arxiv.org/abs/2504.07961v2) | [N](https://arxiv.org/html/2504.07961v2#S3.SS3) | Geometry | [Sintel depth AbsRel](https://arxiv.org/html/2504.07961v2#S3.T1) |
+| 35 | [UniFuture](https://arxiv.org/abs/2503.13587v2) | [N](https://arxiv.org/html/2503.13587v2#S3.SS4) | Quality | [nuScenes FVD](https://arxiv.org/html/2503.13587v2#S4.T1) |
+| 36 | [TrajectoryCrafter](https://arxiv.org/abs/2503.05638v1) | [P](https://arxiv.org/html/2503.05638v1#S3.SS2) | View | [iPhone novel-view LPIPS](https://arxiv.org/html/2503.05638v1#S4.T1) |
+| 37 | [DeepVerse](https://arxiv.org/abs/2506.01103v1) | [Y](https://arxiv.org/html/2506.01103v1#S2.SS2) | Quality | [120f VBench background](https://arxiv.org/html/2506.01103v1#S3.T1) |
+| 38 | [Aether](https://arxiv.org/abs/2503.18945v3) | [N](https://arxiv.org/html/2503.18945v3#S3.SS1) | Quality | [Action VBench background](https://arxiv.org/html/2503.18945v3#S4.T4) |
+| 39 | [VerseCrafter](https://arxiv.org/abs/2601.05138v2) | [P](https://arxiv.org/html/2601.05138v2#S3.SS1) | Motion | [VerseControl4D ObjMC](https://arxiv.org/html/2601.05138v2#S4.T1) |
+| 40 | [NeoVerse](https://arxiv.org/abs/2601.00393v2) | [P](https://arxiv.org/html/2601.00393v2#S3.SS4) | Quality | [Novel-view VBench background](https://arxiv.org/html/2601.00393v2#S4.T3) |
+| 41 | [ReCapture](https://arxiv.org/abs/2411.05003v1) | [P](https://arxiv.org/html/2411.05003v1#S3.SS2) | View | [Kubric-4D PSNR](https://arxiv.org/html/2411.05003v1#S3.T2) |
+| 42 | [ReCamMaster](https://arxiv.org/abs/2503.11647v2) | [N](https://arxiv.org/html/2503.11647v2#S4.SS2) | Pose | [WebVid camera RotErr](https://arxiv.org/html/2503.11647v2#S5.T1) |
+| 43 | [LiveWorld](https://arxiv.org/abs/2603.07145v2) | [Y](https://arxiv.org/html/2603.07145v2#S3.SS4) | Event | [LiveBench return 2 VQA-Acc](https://arxiv.org/html/2603.07145v2#S4.T1) |
+| 44 | [PERSIST](https://arxiv.org/abs/2603.03482v2) | [Y](https://arxiv.org/html/2603.03482v2#S5.SS2) | Quality | [Luanti 600f FVD](https://arxiv.org/html/2603.03482v2#S6.T1) |
+| 45 | [WorldStereo](https://arxiv.org/abs/2603.02049v1) | [Y](https://arxiv.org/html/2603.02049v1#S3.SS2) | View | [Dual-memory PSNR](https://arxiv.org/html/2603.02049v1#A2.T5) |
+| 46 | [MosaicMem](https://arxiv.org/abs/2603.17117v1) | [Y](https://arxiv.org/html/2603.17117v1#S2.SS2) | Memory | [Matching-region LPIPS](https://arxiv.org/html/2603.17117v1#S4.T1) |
 
 ## Datasets
 

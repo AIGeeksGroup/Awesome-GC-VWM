@@ -61,6 +61,29 @@ def test_choices(rows):
     verify("Removed in broad group", sorted(historical - broad), ["29", "32", "34", "35", "38", "42"])
 
 
+def check_sources(rows):
+    for row in rows:
+        version = row["version"].replace("/abs/", "/html/")
+        for key in ("design_source", "test_source"):
+            link, _, anchor = row[key].partition("#")
+            if link != version or not anchor:
+                raise ValueError(f"Check {key} for {row['id']}")
+        if not row["rationale"] or not row["protocol"] or not row["metric"]:
+            raise ValueError(f"Incomplete evidence for {row['id']}")
+        float(row["value"])
+    print("Design and outcome links refer to the same version for all 46 records.")
+    for title, selected, expected in [
+        ("Full set", rows, (46, 13, 5, 1, 3)),
+        ("Without 26 and 27", [r for r in rows if r["id"] not in {"26", "27"}], (44, 11, 5, 1, 3)),
+        ("Without 43", [r for r in rows if r["id"] != "43"], (45, 12, 5, 0, 3)),
+        ("Original tiers 1 and 2", [r for r in rows if r["tier"] != "3"], (35, 6, 2, 1, 0)),
+    ]:
+        y = [r for r in selected if r["C"] == "Y"]
+        verify(title + " (n, Y, Return in Y, Event in Y, Y in original Without)",
+               (len(selected), len(y), sum(r["task"] == "Return" for r in y),
+                sum(r["task"] == "Event" for r in y), sum(r["group"] == "Without" for r in y)), expected)
+
+
 def penalty_sensitivity():
     """ViCoDR, arXiv 2511.18991v2, Table 4 and Appendix B.3, DL3DV."""
     # Equal sequence weights. The underlying reconstructions stay fixed.
@@ -105,6 +128,7 @@ def check():
                sum(r["task"] == "Event" and r["C"] == "Y" for r in data), 1)
     print("Sensitivity to the chosen outcome and definition of a read")
     test_choices(rows)
+    check_sources(rows)
     print("Sensitivity to the price of failed pose recovery")
     penalty_sensitivity()
     print("Systems evidence")
