@@ -1,6 +1,6 @@
 # What does a return visit test?
 
-This snapshot separates the state a generator reads from the outcome that a study measures. Membership is fixed at April 2026. Paper versions and additional context were checked through 31 December 2026. Measurements come from published papers, preprints or author documentation. The sensitivity analyses below use those reported values and the coded records. We did not rerun any of the surveyed video models.
+This snapshot separates the state a generator reads from the outcome that a study measures. April 2026 fixes the list of designs, so reclassification compares the same 46 entries. July 2026 fixes only the original tiers for the exclusion analysis. Through 31 December 2026 we checked technical versions, publication records and selected examples that separate mechanisms or expose evaluation confounds. Adding these examples to the denominator would favor designs with readily available tests. This targeted update cannot establish the prevalence of mechanisms in the field. Measurements come from published papers, preprints or author documentation. The sensitivity analyses below use those reported values and the coded records. We did not rerun any of the surveyed video models.
 
 ## Start with one example
 
@@ -21,6 +21,8 @@ ID 43 in [records.csv](records.csv) uses the event score. The two measures above
 | [systems.csv](systems.csv) | One record per ID | Read each timing with its operation, hardware, units and caveats. |
 | [external_costs.csv](external_costs.csv) | Seven external runs or adaptations | Check measurements from a different team. B denotes a baseline and R an adaptation or reimplementation. |
 | [context.csv](context.csv) | Seven further studies | The last column gives proposed tests. These examples are outside the fixed counts. |
+| [decisions.csv](decisions.csv) | One procedure per ID | Trace the carrier, timing and configuration used to derive C. Four rows explain alternative interpretations. |
+| [prefixes.csv](prefixes.csv) | Six rows from the same evaluation | Sweep all 18 observed LPIPS values over three fixed lengths. |
 | [check.py](check.py) | Python 3.8 or later | Reproduce the counts, changes of outcome and failure-penalty calculation. No downloads or third-party packages are required. |
 
 ```sh
@@ -43,13 +45,33 @@ In [records.csv](records.csv), `citation_key` and `original_venue` refer to the 
 
 Restricting the current coding to the 44 shared names leaves 13 retained 3D reads. Among those 13, five selected outcomes measure return fidelity and one tests a hidden event. The reward-alignment row loses its only primary example (21). This comparison changes membership only and keeps the survey grouping and all current codes fixed.
 
+### What changes if we limit technical versions to April?
+
+The fields `v1_date` and `version_date` in [records.csv](records.csv) give the arXiv first submission date and the date of the version linked in that row. Follow the version link to the submission history. All 46 first versions were available by 30 April 2026. This confirms availability, not the dates on which they were located or screened. Eight versions used for measurements were posted later (09, 10, 15, 18, 20, 21, 23 and 44), the latest on 30 December. Restricting the analysis to the 38 entries with a cited version dated on or before 30 April 2026 leaves 11 designs requiring a retained read, with four return outcomes and one event outcome. This restriction omits eight records. It does not reconstruct measurements from earlier drafts of those papers.
+
 ## How to check a decision
 
-The original inventory fixes the 46 entries and their historical categories. OpenAI Codex (GPT-6) assisted with evidence extraction and drafting the revised design labels and reasons. After the matrix was fixed, two further readings by the same model explored alternative interpretations of column C. They did not change the labels, contribute to screening or provide independent validation. The [archived methods note](https://github.com/AIGeeksGroup/Awesome-GC-VWM/blob/89ee2d419411046d3ae13f7cd2ec4c7b1c76b1e2/evidence/recoding.md) records the inputs, outputs and a preliminary calculation excluded from the results. Only the four analysis tables listed above are needed for the full calculation.
+The original inventory fixes the 46 entries and their historical categories. OpenAI Codex (GPT-6) assisted with evidence extraction and drafting the revised design labels and reasons. After the matrix was fixed, two further readings by the same model explored alternative interpretations of column C. They did not change the labels, contribute to screening or provide independent validation. The [archived methods note](https://github.com/AIGeeksGroup/Awesome-GC-VWM/blob/89ee2d419411046d3ae13f7cd2ec4c7b1c76b1e2/evidence/recoding.md) records the inputs, outputs and a preliminary calculation excluded from the results. No item-level record of human verification or independent recoding of the revised labels is available. The checks below test rule application and sensitivity, not agreement between assessors.
 
 Each row of [records.csv](records.csv) has two separate source links. Follow `design_source` to the mechanism, then check `rationale` against the code C. Follow `test_source` to the table for the selected A5 observation. Read the variant, protocol, metric, direction and value together. The two links use the same paper version. A test can cover only one part of a method. For UCM the implementation links below provide additional evidence of persistence.
 
 For example, [Geometry Forcing, §4.3](https://arxiv.org/html/2507.07982v2#S4.SS3) predicts geometry but leaves reuse of that prediction as memory to future work. [Memory Forcing, §3.4](https://arxiv.org/html/2510.03198v1#S3.SS4) uses points to retrieve earlier observations. Both are listed under training. Only the second operation uses a retained 3D index.
+
+### How to reproduce the read labels
+
+[decisions.csv](decisions.csv) records a retrospective application of the rule to each of the 46 procedures. Choose a procedure before reading its score. The fields `retained` and `read` describe the relevant signal and its use, including signals confined to training or outputs. The primary link opens the design source. A second link gives additional evidence where useful.
+
+Three fields determine the label.
+
+* `carrier` identifies what supplies the relevant spatial information. Registered points, depth, 3D indices, voxels and Gaussians can locate surfaces or stored observations in the scene. RGB frames alone, ordinary image tokens, camera descriptors and a generic reference plane cannot establish this read.
+* `reach` records where that signal matters. Training only, output only and one target query give N. A scene-specific proxy fixed in advance for a clip or path gives P, even if it varies with time. A later generation step can read stored observations, tokens or registered geometry.
+* `mode` distinguishes a spatial read in the named procedure (Y) from one confined to an optional extension (V). Reading earlier images or tokens alone still gives N.
+
+The full offline check applies these rules before comparing the result with `rule` and the C column of [records.csv](records.csv). The alternative column explains the four cases in which one or both exploratory readings by the same model differed. These are interpretations of documented procedures. The calculation tests consistency given the recorded inputs. It cannot establish that a separate human assessor would have extracted the same inputs.
+
+### What if one assignment changes?
+
+We reversed membership in the retained-read group for each of the 46 entries separately. Every trial changes a single membership and leaves the selected outcome fixed. The group then has 12–14 entries, four to six return tests and zero or one hidden-event test. Every trial has more return tests than event tests. The only selected event test in the full inventory comes from LiveWorld. Its membership determines whether the group contains an event test at all. This calculation cannot catch shared errors in several assignments or in the choice of outcome.
 
 ## What can be verified?
 
@@ -57,9 +79,9 @@ For example, [Geometry Forcing, §4.3](https://arxiv.org/html/2507.07982v2#S4.SS
 |---|---|---|
 | Which records enter the comparison? | Each of the 46 records has a citation key and historical classification. The web columns identify entries from an earlier list. | The lists document membership. Neither contains the original search log, screening scripts or individual exclusions. |
 | Why was a method assigned a code? | The rationale and linked sources give the basis for the current interpretation. | A final label does not show how individual assessors arrived at it. |
-| Which findings depend on a particular definition or example? | Run [check.py](check.py) on the four survey CSV files to reproduce the counts under the stated alternatives. | These calculations cannot identify missed studies or establish how reliably other readers would code the same papers. |
+| Which findings depend on a particular definition or example? | Run [check.py](check.py) on the six CSV files to reproduce the counts under the stated alternatives. | These calculations cannot identify missed studies or establish how reliably other readers would code the same papers. |
 
-**Screening records.** The original tables preserve the screening totals and final classifications. We could not locate the paired decisions, joint counts or disagreement log in the submission files or the repository history. We have removed the account of independent screening and coding by two authors followed by joint resolution, both estimates of Cohen’s κ, the five-axis macro F1 and the disagreement analysis. We also correct the earlier statement that the original decision matrix, rationales, logs, scripts, versioned bibliography, overlap matrix and frozen snapshots were public. We retained the existing 46 entries without repeating the screening. These records cannot establish agreement between assessors or verify the 78 full-text exclusions individually.
+**Screening records.** The earlier source table lists 480 retrieved records, 412 after deduplication, 312 abstracts or project pages and 124 full texts. Adding the source rows reproduces these figures. There are no item lists to verify these stages or to assign any entry to a search channel. Only the retained total of 46 can also be counted from named entries and distinct citation keys. The difference of 78 is arithmetic. No list of those exclusions is available. We could not locate the paired decisions, joint counts or disagreement log in the submission files or the repository history. We have removed the account of independent screening and coding by two authors followed by joint resolution, both estimates of Cohen’s κ, the five-axis macro F1 and the disagreement analysis. We also correct the earlier statement that the original decision matrix, rationales, logs, scripts, versioned bibliography, overlap matrix and frozen snapshots were public. We retained the existing 46 entries without repeating the screening. These records cannot establish agreement between assessors or identify which full texts were excluded.
 
 
 ## How to read the codes
@@ -99,7 +121,7 @@ The table below uses the original tiers for all 46 entries. Each Y design contri
 
 Three of the five return outcomes in Y occur in the historical Tier 3. The selected event outcome comes from LiveWorld in Tier 2. Later publication changes do not alter these historical groups.
 
-Run `python3 check.py --design-only` in this directory using [records.csv](records.csv) alone. The full command `python3 check.py` checks all four survey CSV files offline.
+Run `python3 check.py --design-only` in this directory using [records.csv](records.csv) alone. The full command `python3 check.py` checks all six CSV files offline.
 
 ## What changes when we choose a different outcome?
 
@@ -158,3 +180,14 @@ Of 46 records, 34 have a time or rate for at least one operation. For RealCam-I2
 For [Context as Memory (13), Table 2](https://arxiv.org/html/2506.03141v2#S4.T2), “20 ctx” means 20 context frames, with throughput of 0.97 fps. At 30 frames, throughput drops to 0.79 fps. LPIPS falls from 0.3414 to 0.3319 against generated history but rises from 0.3003 to 0.3137 in the ground-truth protocol. The ground-truth protocol also uses rendered UE5 views as context. [UCM, Table 3](https://arxiv.org/html/2602.22960v2#S5.T3) reports 2.86 s/frame for its own adaptation of Context as Memory on 561-frame rollouts, a separate timing.
 
 NR means that no suitable value was located in the checked sources. N/A marks an inapplicable quantity. The span column includes settings, examples, view counts and evaluations. ID 15 gives a denoising time separately from a default output length. ID 33 shows six views. ID 38 pairs a reconstruction rate with a separate prediction default. None of these quantities establishes a common stability limit. A device count alone cannot establish a training cost. GPU capacity is distinct from measured use. For IDs 07, 28 and 36 the main time and memory entries come from different runs. Use the paired observations in external_costs.csv when discussing those runs. Even there, only 07 and 28 share the same reported protocol. For 27, 29 and 40 the sources also do not establish a matched time and memory pair. Reconstruction-only costs and memory preparation are labeled separately.
+
+
+## Which reported prefixes meet a common error ceiling?
+
+[The LIVE study, Table 1](https://arxiv.org/html/2602.03747v1#S4.T1) compares six methods on RealEstate10K. [prefixes.csv](prefixes.csv) contains every row and all three fixed lengths. GF denotes Geometry Forcing. CameraCtrl, GF and LIVE correspond to inventory IDs 04, 10 and 19. The other rows are comparators in this study. We exclude the open-ended group of at least 256 frames because it has no unique duration.
+
+For a ceiling on reported LPIPS, keep the longest prefix in the sequence 64, 128, 200 that meets the ceiling at every checkpoint through that prefix. Below 0.2215 no row qualifies. The 18 distinct observed values cover every change in the result. Each interval includes its left endpoint and excludes the next cutoff. The script prints the full sweep.
+
+The tightest ceiling all six meet at 64 frames is 0.3829. At that ceiling LIVE reaches 128 frames and the other five reach 64. At 0.4190 LIVE reaches 200 and both GF and NFD-DF reach 128. Only LIVE reaches 128 for ceilings in [0.3298, 0.3922) and only LIVE reaches 200 in [0.4163, 0.4956). These are retrospective comparisons of reported averages. The paper does not supply the joint run histories required to calculate the fraction passing all checkpoints. No individual stability limit or causal advantage follows from this comparison.
+
+A complementary example uses individual video counts. In the [multi-view GloMo-Bench camera check](https://arxiv.org/pdf/2612.45392v1#page=22), 35 of 160 LiveWorld videos failed. Thus 125/160 passed this camera test for a fixed workload of 260 frames per video. The count does not show when a failure occurred or whether the same videos met a joint set of criteria.

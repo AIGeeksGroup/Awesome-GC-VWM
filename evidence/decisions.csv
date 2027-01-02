@@ -1,0 +1,47 @@
+id,method,procedure,retained,read,carrier,reach,mode,rule,alternative,source,detail_source
+01,MotionCtrl,Controlled camera path,Clip features and poses,Pose matrices guide temporal attention.,camera,clip,named,N,,https://arxiv.org/html/2312.03641v2#S3.SS2.SSS1,
+02,DynamiCrafter,Single-image animation,Image embedding and local details,Each frame conditions on the same input image.,RGB,clip,named,N,,https://arxiv.org/html/2310.12190v2#S3.SS2,
+03,GenWarp,One target view,Depth for a single warp,Warped coordinates guide this target only.,depth,query,named,N,,https://arxiv.org/html/2405.17251v2#S3.SS2.SSS0.Px2,
+04,CameraCtrl,Camera trajectory control,Camera rays,The camera encoder supplies features for temporal attention.,camera,clip,named,N,,https://arxiv.org/html/2404.02101v2#S3.SS3,
+05,CamI2V,Epipolar attention,Camera geometry and image tokens,Epipolar lines restrict matches across frames.,camera,clip,named,N,,https://arxiv.org/html/2410.15957v3#S3.SS3,
+06,CameraCtrl II,Sequential clip extension,Past visual tokens and poses,An extension reuses frames and a pose origin.,tokens,later,named,N,,https://arxiv.org/html/2503.10592v1#S3.SS4,
+07,SEVA,Long-path interpolation,Anchor views with camera poses,The second pass interpolates from anchor views.,RGB,later,named,N,,https://arxiv.org/html/2503.14489v2#S3.SS2,
+08,RealCam-I2V,One-round path generation,Cloud from the initial image,Projection supports path setup and noise guidance.,points,clip,named,P,,https://arxiv.org/html/2502.10059v2#S3.SS3,
+09,EPiC,Image-to-video guidance,Scene cloud from a source image,The path determines the anchor video before sampling.,points,clip,named,P,,https://arxiv.org/html/2505.21876v2#S4.SS3,
+10,Geometry Forcing,Geometric feature alignment,Training targets for clip features,Prediction of geometry does not supply the next input.,tokens,training,named,N,,https://arxiv.org/html/2507.07982v2#S4.SS3,
+11,Memory Forcing,Keyframe retrieval,3D point-to-frame index,Visible points identify past views for a later block.,index,later,named,Y,,https://arxiv.org/html/2510.03198v1#S3.SS4,
+12,DaS,Camera control by tracks,Lifted points and prescribed path,The track video guides the clip.,points,clip,named,P,,https://arxiv.org/html/2501.03847v2#S3.SS4.SSS3,
+13,Context as Memory,Context selection,Posed RGB frames,View overlap selects past images.,RGB,later,named,N,,https://arxiv.org/html/2506.03141v2#S3.SS3.SSS0.Px4,
+14,PanoWan,Panoramic generation,Panorama latents,Rotation and padding join the longitude seam.,tokens,clip,named,N,,https://arxiv.org/html/2505.22016v2#S4.SS3,
+15,CamCloneMaster,Camera motion transfer,Motion-reference tokens,Source and noisy target tokens share the clip context.,tokens,clip,named,N,,https://arxiv.org/html/2506.03140v2#S3.SS2,
+16,ViewRope,Streaming inference,Keys and values from previous frames,Ray-conditioned attention reads cached tokens.,tokens,later,named,N,,https://arxiv.org/html/2602.07854v3#S3.SS3.SSS0.Px4,
+17,UCPE,Pose-conditioned attention,Relative rays and orientation,Camera geometry modifies attention within a clip.,camera,clip,named,N,,https://arxiv.org/html/2512.07237v2#S3.SS2,
+18,UCM,Retrieval with depth warping,Posed RGB-D history,The chosen frame indices also retrieve depth for lifting.,depth,later,named,Y,,https://arxiv.org/html/2602.22960v2#S4.SS1,https://github.com/HumanAIGC/UCM/blob/8fb7a26905baccb608f5e2599c516d61adf9176f/ucm/pipeline.py#L583-L642
+19,LIVE,Forward rollout,Window of 32 frames,A new block conditions on recent history.,tokens,later,named,N,,https://arxiv.org/html/2602.03747v1#S7.SS1.SSS1,
+20,Causal Forcing,Autoregressive student,Earlier latent chunks,The student conditions on its own generated prefix.,tokens,later,named,N,,https://arxiv.org/html/2602.02214v6#S3.SS3,
+21,World-R1,Camera-guided noise transport,Constant-depth reference plane,The plane converts motion to flow. A fitted scene supplies a training reward.,reference,clip,named,N,"P would treat a generic plane as scene geometry. It encodes no observed surface, and the reward reconstruction is training-only.",https://arxiv.org/html/2604.24764v4#S4.SS3,https://arxiv.org/html/2604.24764v4#S4.SS2.p3.1
+22,RELIC,Compressed history,Recent and downsampled keys and values,Attention reads compressed tokens across chunks.,tokens,later,named,N,,https://arxiv.org/html/2512.04040v1#S4.SS3,
+23,WorldPack,Packed frame history,Poses and packed frame tokens,Frustum overlap sets the sampling density for past views.,tokens,later,named,N,,https://arxiv.org/html/2512.02473v3#S4.SS2,
+24,Infinite-World,Recursive history compression,Pose-free latent hierarchy,New blocks use compressed earlier latents.,tokens,later,named,N,,https://arxiv.org/html/2602.02393v2#S3.SS1,
+25,AnchorWeave,Coverage-based retrieval,Bank of local point clouds,Coverage along a new path selects past clouds.,points,later,named,Y,,https://arxiv.org/html/2602.14941v1#S3.SS3,
+26,ViewCrafter,Iterative view synthesis,Cloud extended with generated views,The next camera move queries the enlarged cloud.,points,later,named,Y,V would leave the next move optional. The named loop uses it. Hard-view LPIPS alone does not verify the loop.,https://arxiv.org/html/2409.02048v1#S3.SS4,https://arxiv.org/html/2409.02048v1#S3.SS4.p1
+27,GEN3C,Autoregressive video extension,Cloud updated from the preceding chunk,The next chunk uses projections of the updated cache.,points,later,named,Y,V would leave the next chunk optional. The named rollout requires it. Single-image PSNR does not establish a chunk boundary.,https://arxiv.org/html/2503.03751v1#S4.SS5,https://arxiv.org/html/2503.03751v1#A1.SS1.p3
+28,VMem,Surfel-based selection,Surfel index of earlier views,Visibility at the query pose ranks stored view indices.,index,later,named,Y,,https://arxiv.org/html/2506.18903v3#S3.SS1,
+29,WorldMem,Retrieval by pose and time,Posed RGB frames with timestamps,Overlap and time select earlier images.,RGB,later,named,N,,https://arxiv.org/html/2504.12369v3#S3.SS3,
+30,EvoWorld,Successive panoramic clips,Cloud updated from earlier clips,Reprojections condition the next clip.,points,later,named,Y,,https://arxiv.org/html/2510.01183v1#S2.SS4,
+31,Spatia,Interactive path generation,Accumulated scene cloud,The next trajectory uses the updated cloud.,points,later,named,Y,,https://arxiv.org/html/2512.15716v1#S3.SS2,
+32,WorldReel,Joint video and scene-flow prediction,Predicted point maps and flow,The clip outputs geometry without a later map query.,points,output,named,N,,https://arxiv.org/html/2512.07821v1#S3.SS3,
+33,WVD,Joint RGB and XYZ generation,Union of points in a progressive extension,The extension can reproject earlier points to guide new frames.,points,later,optional,V,N would describe the base pass alone. The paper also describes optional point guidance. Choosing the progressive mode explicitly would give Y.,https://arxiv.org/html/2412.01821v1#S4.SS3,https://arxiv.org/html/2412.01821v1#S4.SS3.p3
+34,Geo4D,Monocular reconstruction,Aligned point maps of observed frames,Overlapping windows support reconstruction only.,points,output,named,N,,https://arxiv.org/html/2504.07961v2#S3.SS3,
+35,UniFuture,Driving forecast,Jointly predicted depth and appearance,The forecast decodes depth alongside future frames.,depth,output,named,N,,https://arxiv.org/html/2503.13587v2#S3.SS4,
+36,TrajectoryCrafter,Novel trajectory from recorded video,Time-indexed source point clouds,Renders and masks are fixed for the target path.,points,clip,named,P,,https://arxiv.org/html/2503.05638v1#S3.SS2,
+37,DeepVerse,Pose-selected past state,Aligned observations with depth,Pose selection retrieves an earlier RGB-D state.,depth,later,named,Y,,https://arxiv.org/html/2506.01103v1#S2.SS2,https://arxiv.org/html/2506.01103v1#S2.SS2.p3
+38,Aether,Action-conditioned prediction,Predicted depth with video,Depth is a joint output of this forecast.,depth,output,named,N,,https://arxiv.org/html/2503.18945v3#S3.SS1,
+39,VerseCrafter,Prescribed camera and object paths,Background points and moving Gaussians,The specified paths determine the control maps in advance.,Gaussians,clip,named,P,,https://arxiv.org/html/2601.05138v2#S3.SS1,
+40,NeoVerse,Recapture of an observed video,Gaussians reconstructed from the source clip,The new camera path renders the reconstructed scene.,Gaussians,clip,named,P,,https://arxiv.org/html/2601.00393v2#S3.SS4,
+41,ReCapture,Depth-based anchor,Source-frame point clouds,Rendering the path fixes the anchor video.,points,clip,named,P,,https://arxiv.org/html/2411.05003v1#S3.SS2,
+42,ReCamMaster,Camera change with source video,Source video tokens,Attention uses concatenated source and target tokens.,tokens,clip,named,N,,https://arxiv.org/html/2503.11647v2#S4.SS2,
+43,LiveWorld,Observer returns after an event,Static map and evolving object points,Updated geometry projects into subsequent observer views.,points,later,named,Y,,https://arxiv.org/html/2603.07145v2#S3.SS4,
+44,PERSIST,World-to-pixel generation,Voxel features across time,World projection reads recent states for pixel generation.,voxels,later,named,Y,,https://arxiv.org/html/2603.03482v2#S5.SS2,
+45,WorldStereo,Dual-memory synthesis,Updated global cloud and reference views,The next views use the cloud alongside stereo features.,points,later,named,Y,,https://arxiv.org/html/2603.02049v1#S3.SS2,https://arxiv.org/html/2603.02049v1#S3.SS3
+46,MosaicMem,Patch retrieval,3D index of earlier patches,The new viewpoint selects spatially indexed patches.,index,later,named,Y,,https://arxiv.org/html/2603.17117v1#S2.SS2,

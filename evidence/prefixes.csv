@@ -1,0 +1,7 @@
+method,inventory_id,lpips64,lpips128,lpips200,source
+CameraCtrl,04,0.3829,0.5224,0.6115,https://arxiv.org/html/2602.03747v1#S4.T1
+DFoT,,0.3053,0.4601,0.5613,https://arxiv.org/html/2602.03747v1#S4.T1
+GF,10,0.2450,0.4190,0.5400,https://arxiv.org/html/2602.03747v1#S4.T1
+NFD-TF,,0.2571,0.4302,0.5526,https://arxiv.org/html/2602.03747v1#S4.T1
+NFD-DF,,0.2558,0.3922,0.4956,https://arxiv.org/html/2602.03747v1#S4.T1
+LIVE,19,0.2215,0.3298,0.4163,https://arxiv.org/html/2602.03747v1#S4.T1

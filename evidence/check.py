@@ -184,6 +184,116 @@ def penalty_sensitivity():
     verify("Difference on common successes", Decimal("0.773") - Decimal("0.725"), Decimal("0.048"))
 
 
+def derive_read(carrier, reach, mode):
+    """Map the recorded mechanism to C without using C, a score or a model vote."""
+    spatial = {"points", "depth", "index", "voxels", "Gaussians"}
+    if carrier not in spatial | {"tokens", "RGB", "camera", "reference"}:
+        raise ValueError("Unknown carrier " + carrier)
+    if reach not in {"training", "output", "query", "clip", "later"}:
+        raise ValueError("Unknown reach " + reach)
+    if mode not in {"named", "optional"}:
+        raise ValueError("Unknown mode " + mode)
+    if mode == "optional" and (reach != "later" or carrier not in spatial):
+        raise ValueError("Optional here means an extension with a later spatial read")
+    if carrier in spatial:
+        if reach == "later":
+            return "V" if mode == "optional" else "Y"
+        if reach == "clip":
+            return "P"
+    return "N"
+
+
+def check_decisions(rows):
+    """Check the retrospective application of the rule, conditional on its inputs."""
+    traces = read("decisions.csv")
+    expected_ids = [f"{i:02d}" for i in range(1, 47)]
+    if [r["id"] for r in traces] != expected_ids or [r["id"] for r in rows] != expected_ids:
+        raise ValueError("Expected IDs 01 through 46 in both files")
+    codes = []
+    for d, r in zip(traces, rows):
+        i = d["id"]
+        if d["method"] != r["method"] or d["source"] != r["design_source"]:
+            raise ValueError(f"Method or design link mismatch for ID {i}")
+        if any(not d[k].strip() for k in ("procedure", "retained", "read")):
+            raise ValueError(f"Missing decision evidence for ID {i}")
+        code = derive_read(d["carrier"], d["reach"], d["mode"])
+        if code != d["rule"] or code != r["C"]:
+            raise ValueError(f"Rule yields {code} for ID {i}, check both recorded labels")
+        codes.append(code)
+    verify("IDs with alternative readings in the two exploratory passes",
+           [d["id"] for d in traces if d["alternative"]], ["21", "26", "27", "33"])
+    verify("Codes derived from recorded inputs", dict(Counter(codes)),
+           {"Y": 13, "N": 25, "P": 7, "V": 1})
+
+
+def check_switches(rows):
+    """Toggle each entry's membership once. Keep the selected tests fixed."""
+    def count(group):
+        return (len(group), sum(r['task'] == 'Return' for r in group),
+                sum(r['task'] == 'Event' for r in group))
+    groups = [count([x for x in rows if (x["C"] == "Y") != (x["id"] == r["id"])])
+              for r in rows]
+    verify("One switch per method", len(groups), 46)
+    verify("Ranges after one switch (size, return, event)",
+           [(min(x), max(x)) for x in zip(*groups)], [(12, 14), (4, 6), (0, 1)])
+    verify("Cases where Y has more return than event tests",
+           sum(ret > evt for _, ret, evt in groups), 46)
+    verify("Selected event outcomes across all entries", count(rows)[2], 1)
+
+
+def check_prefixes(rows):
+    """A descriptive calculation on the six rows of LIVE, Table 1, RealEstate10K."""
+    data = read("prefixes.csv")
+    order = ["CameraCtrl", "DFoT", "GF", "NFD-TF", "NFD-DF", "LIVE"]
+    verify("All reported rows, in source order", [r["method"] for r in data], order)
+    verify("Inventory IDs", [r["inventory_id"] for r in data], ["04", "", "10", "", "", "19"])
+    verify("Same source table", {r["source"] for r in data},
+           {"https://arxiv.org/html/2602.03747v1#S4.T1"})
+    lengths = (64, 128, 200)
+    scores = [tuple(Decimal(r["lpips" + str(h)]) for h in lengths) for r in data]
+    verify("LIVE value at 200 frames", scores[-1][-1], Decimal(rows[18]["value"]))
+    cutoffs = sorted({x for row in scores for x in row})
+    verify("Distinct observed LPIPS cutoffs", len(cutoffs), 18)
+    def last(seq, cut):
+        result = None
+        for length, x in zip(lengths, seq):
+            if x > cut:
+                break
+            result = length
+        return result
+    sweep = {c: [last(row, c) for row in scores] for c in cutoffs}
+    first = max(row[0] for row in scores)
+    verify("Tightest ceiling reached by all at 64", first, Decimal("0.3829"))
+    verify("Last passing prefixes there", sweep[first], [64, 64, 64, 64, 64, 128])
+    verify("Last passing prefixes at 0.4190", sweep[Decimal("0.4190")],
+           [64, 64, 128, 64, 128, 200])
+    for index, interval in [(1, ("0.3298", "0.3922")), (2, ("0.4163", "0.4956"))]:
+        boundaries = [max(row[:index+1]) for row in scores]
+        verify(f"Only LIVE through {lengths[index]} frames [lower, upper)",
+               (boundaries[-1], min(boundaries[:-1])), tuple(map(Decimal, interval)))
+    print("LPIPS ceiling and longest passing prefix by method (frames, '-' below 64)")
+    for c, values in sweep.items():
+        print(c, *(value if value is not None else "-" for value in values))
+
+
+def check_dates(rows):
+    from datetime import date
+    cutoff = date(2026, 4, 30)
+    for r in rows:
+        first, used = (date.fromisoformat(r[k]) for k in ("v1_date", "version_date"))
+        if not (first <= cutoff and first <= used <= date(2026, 12, 31)):
+            raise ValueError("Check the version dates for " + r["id"])
+    verify("Unique retained keys", len({r["citation_key"] for r in rows}), 46)
+    verify("Unique arXiv IDs", len({r["version"].split("/")[-1].split("v")[0] for r in rows}), 46)
+    later = [r["id"] for r in rows if date.fromisoformat(r["version_date"]) > cutoff]
+    verify("Version used dates after April", later, ["09", "10", "15", "18", "20", "21", "23", "44"])
+    early = [r for r in rows if r["id"] not in later]
+    y = [r for r in early if r["C"] == "Y"]
+    verify("Through April by version used (entries, Y, return in Y, event in Y)",
+           (len(early), len(y), sum(r["task"] == "Return" for r in y),
+            sum(r["task"] == "Event" for r in y)), (38, 11, 4, 1))
+
+
 def check():
     rows = read("records.csv")
     if [r["id"] for r in rows] != [f"{i:02d}" for i in range(1, 47)]:
@@ -217,6 +327,10 @@ def check():
     test_choices(rows)
     check_versions(rows)
     check_sources(rows)
+    check_decisions(rows)
+    check_dates(rows)
+    check_switches(rows)
+    check_prefixes(rows)
     design_counts(rows)
     liveworld_contrast(rows)
     print("Sensitivity to the price of failed pose recovery")
@@ -237,6 +351,10 @@ def check():
            {"reported": 45, "N/A": 1})
     verify("Additional external measurements",
            [r["id"] for r in read("external_costs.csv")], ["07", "08", "15", "28", "31", "36", "43"])
+    # Di et al., arXiv:2612.45392v1, p. 22, Appendix E.1.
+    camera = read("external_costs.csv")[-1]
+    verify("Camera-only check for LiveWorld", camera["id"] == "43"
+           and f"{160 - 35}/160" in camera["other_settings"], True)
     verify("Context studies", len(read("context.csv")), 7)
 
 
